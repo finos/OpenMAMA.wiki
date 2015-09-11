@@ -1,14 +1,14 @@
 # Table Of Contents
-* Dependencies
- * Build Tools
- * Additional Libraries
- * Middlewares
-  * Avis
-  * Qpid
- * Java
-* Building OpenMAMA
-* Cleaning the Build
-* Next Steps
+* [[Dependencies|Building-on-Linux#dependencies]]
+ * [[Build Tools|Building-on-Linux#build-tools]]
+ * [[Additional Libraries|Building-on-Linux#additional-libraries]]
+ * [[Middlewares|Building-on-Linux#middlewares]]
+  * [[Avis|Building-on-Linux#avis]]
+  * [[Qpid|Building-on-Linux#qpid]]
+ * [[Java|Building-on-Linux#java]]
+* [[Building OpenMAMA|Building-on-Linux#building-openmama]]
+* [[Cleaning the Build|Building-on-Linux#cleaning-the-build]]
+* [[Next Steps|Building-on-Linux#]next-steps]]
 
 
 The following guide walks through the process of building OpenMAMA from scratch, against a completely clean Red Hat server (so we will hit most of the dependencies you will see on a similar system, though perhaps not all). 
