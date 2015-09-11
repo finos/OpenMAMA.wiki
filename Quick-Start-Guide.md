@@ -16,7 +16,7 @@
 
 The following quick start guide details the fastest route to getting OpenMAMA up and running. 
 
-It does make some assumptions about your environment, mainly that you're working in an environment that supports RPM installations (RHEL/CentOS 6). We're hoping to expand these instructions to include Debian and Ubuntu based systems, as well as producing RPMs targetted at recent Fedora releases. 
+It does make some assumptions about your environment, mainly that you're working in an environment that supports RPM installations (RHEL/CentOS 6). We're hoping to expand these instructions to include Debian and Ubuntu based systems, as well as producing RPMs targeted at recent Fedora releases. 
 
 We also assume that you're using *bash* rather than a more esoteric shell. The odds are most people are anyway, so we'll assume this to be true going forward.
 
@@ -28,7 +28,7 @@ The first step is to grab an [OpenMAMA downloads page](http://www.openmama.org/d
 |RHEL 6/Centos 6|i686  |[openmama-2.3.3-1.el6_.i686.rpm](http://www.openmama.org/sites/default/files/openmama-2.3.3-1.el6_.i686.rpm)    |
 |RHEL 6/Centos 6|x86_64|[openmama-2.3.3-1.el6_.x86_64.rpm](http://www.openmama.org/sites/default/files/openmama-2.3.3-1.el6_.x86_64.rpm)|
 
-Note that if packages arn't available for your distro you can [[build and install OpenMAMA from source|building-instructions]]
+Note that if packages arn't available for your distro you can [[build and install OpenMAMA from source|Build Instructions]]
 
 Once you have an appropriate OpenMAMA RPM for your system, you will need to install it. Depending on your platform you will likely issue one of two commands. For systems which support ***yum*** the appropriate command will generally be:
 
@@ -78,7 +78,7 @@ At present the OpenMAMA RPM will install everything under **/opt/openmama**. You
 
 # Running OpenMAMA
 ## Publishing and Subscribing
-Once you have OpenMAMA installed, you'll want to see it in action. For this we're going to make use of the QPID Proton middleware bridge, which comes bundled with the OpenMAMA RPM (the libraries should also be installed with the RPM - if they aren't check out the Proton [http://qpid.apache.org/proton/index.html website] for more information).
+Once you have OpenMAMA installed, you'll want to see it in action. For this we're going to make use of the QPID Proton middleware bridge, which comes bundled with the OpenMAMA RPM (the libraries should also be installed with the RPM - if they aren't check out the [Proton Website](http://qpid.apache.org/proton/index.html) for more information).
 
 ### Pub/Sub Example
 We've tried to ensure the sample configuration works on as many platforms as possible, so you should be able to get up and running using the following steps:
@@ -177,7 +177,7 @@ A typical OpenMAMA environment will consist of at least two processes, the first
 #### mama.properties
 If you look within the **examples/mama.properties** file, you'll see it contains a number of lines of configuration. These are the basic options which should be enough to get up and running with most of our bridges. As you get more familiar with OpenMAMA however, you'll likely wish to change and develop these parameters. For now the following are what we're after. 
 
-<code>
+```
  ################################################################################ 
  # Example MAMA properties for QPID messaging middleware                          
  ################################################################################ 
@@ -202,7 +202,7 @@ If you look within the **examples/mama.properties** file, you'll see it contains
  mama.qpid.transport.msg_pool_inc_size=128                                        
  # This is the receive block side when passed to pn_messenger_recv                
  mama.qpid.transport.recv_block_size=10         
-</code>
+```
 
 #### Publishers
 
@@ -445,6 +445,4 @@ Book for: bPTBIZJYE0064.EUR.ENXL
 What you see output is a representation of the current state of the order book as maintained by MAMDA. As updates flow in, the book is updated, and levels will be added, removed and altered. Again, the otherwise simple commands hide a reasonable level of complexity which is managed by OpenMAMA under the hood.
 
 # What Next?
-So, now you've had OpenMAMA up and running, and skipped through a reasonable range of the example applications, the question is where to go from here. At this stage I would take a look at some of the example application code, and start reading up on some of the other documentation. Checking out the code walk through for mamalistencpp on the main [http://www.openmama.org/example-walk-through website] will give you a feel for what it takes to write a relatively complete OpenMAMA application, and checking out the contents of the examples folder should demonstrate the breadth of functionality available. 
-
-If you're a bit more ambitious, you can also try pulling the OpenMAMA source from our [http://www.openmama.org/git-repository git repo], and working through the [[Build_Instructions|build process]].
+So, now you've had OpenMAMA up and running, and skipped through a reasonable range of the example applications, the question is where to go from here. At this stage I would take a look at some of the example application code, and start reading up on some of the other documentation. Checking out the code walk through for [mamalistencpp walkthrough](http://www.openmama.org/example-walk-through website) will give you a feel for what it takes to write a relatively complete OpenMAMA application, and checking out the contents of the examples folder should demonstrate the breadth of functionality available. 
