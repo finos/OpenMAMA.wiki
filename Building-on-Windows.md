@@ -15,8 +15,8 @@ To compile using scons on windows, you'll require:
 * [Cmake](http://www.cmake.org/cmake/resources/software.html) as a build tool for qpid proton middleware. Latest stable installer is recommended.
 * [Jave JDK](http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html#javasejdk) as a build tool / runtime for the Java flavours of OpenMAMA
 * [Flex](http://gnuwin32.sourceforge.net/packages/flex.htm) is required to generate some of the OpenMAMA source files. Using the installer is recommended.
-* [Libevent](http://libevent.org/) is required for the OpenMAMA Qpid Proton bridge (must be 1.4.x). No binary release available, so needs to be compiled, see the [[Building Libevent|building-on-windows|libevent]] page.
-* [Qpid Proton](https://qpid.apache.org/proton/) is required for the OpenMAMA Qpid Proton bridge (Versions 0.7+ only). No binary release available, so needs to be compiled, See [[Building Qpid Proton]].
+* [Libevent](http://libevent.org/) is required for the OpenMAMA Qpid Proton bridge (must be 1.4.x). No binary release available, so needs to be compiled, see the [[Libevent|building-on-windows#libevent]] section below.
+* [Qpid Proton](https://qpid.apache.org/proton/) is required for the OpenMAMA Qpid Proton bridge (Versions 0.7+ only). No binary release available, so needs to be compiled, See [[Qpid Proton|building-on-windows#qpid-proton]] section below.
 
 # Build Instructions
 
@@ -53,18 +53,28 @@ To begin, open the Visual Studio Command Prompt (either x64 or x86 depending on 
 
 I will continue to use the short paths where applicable to help demonstrate the process. If SCons exits with a complaint about not being able to process a file type, or because it can't find a binary that should be on the path, this may be your issue.
 
-* First, add the ''bin'' folder of the GnuWin32 tools to the PATH variable.
-::<code> set PATH=%PATH%;C:\PROGRA~2\GnuWin32\bin</code>
-* The add the Java JDK bin to the PATH, and set JAVA_HOME.
-::<code>set JAVA_HOME=C:\PROGRA~1\Java\jdk1.7.0_45</code>
-::<code>set PATH=%PATH%;%JAVA_HOME%\bin</code>
-* You may also want to set the PATH to point to the location of the ''scons.bat'' file, rather than having to pass in the full path each execution. 
-::<code>set PATH=%PATH%;C:\Python27\Scripts</code>
+* First, add the ''bin'' folder of the GnuWin32 tools to the PATH variable:
 
+<code> 
+set PATH=%PATH%;C:\PROGRA~2\GnuWin32\bin
+</code>
+
+* The add the Java JDK bin to the PATH, and set JAVA_HOME:
+
+<code>
+set JAVA_HOME=C:\PROGRA~1\Java\jdk1.7.0_45
+set PATH=%PATH%;%JAVA_HOME%\bin
+</code>
+
+* You may also want to set the PATH to point to the location of the ''scons.bat'' file, rather than having to pass in the full path each execution:
+
+<code>
+set PATH=%PATH%;C:\Python27\Scripts
+</code>
 
 ## Building OpenMAMA
 
-As with the [[Build_Instructions|linux build instructions]], the most useful starting point is often to checkout the SCons help text, which describes the different command line parameters which are available throughout the build.
+As with the [[linux build|building-on-linux]], the most useful starting point is often to checkout the SCons help text, which describes the different command line parameters which are available throughout the build.
 
 <pre>
 $ scons -h
@@ -174,4 +184,4 @@ scons -c
 
 # Conclusion
 
-At this stage you should have a complete OpenMAMA build, including with a version of the Qpid Proton middleware bridge. The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick_start_guide#Running_OpenMAMA|quick start guide]].
+At this stage you should have a complete OpenMAMA build, including with a version of the Qpid Proton middleware bridge. The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick Start Guide|Quick_start_guide#Running_OpenMAMA]].
