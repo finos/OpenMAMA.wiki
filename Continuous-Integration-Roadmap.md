@@ -49,8 +49,7 @@ And to support all of the above:
 
 Modify the Makefile to allow for Google Test generation of XML output – usually as simple as passing an optional argument to the runner executable:
 
-[[File:Stage1_1.jpg|frame|none|500x120px]]
-
+![Stage_1_1.jpg](images/Stage1_1.jpg)
 
 Onboard the existing code structure to Jenkins as a “free-style” job, running the targets for unit and regressions tests on each change (example below runs the target from the Makefile snippet above):
 
