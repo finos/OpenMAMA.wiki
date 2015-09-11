@@ -20,7 +20,7 @@ Here you will find all sorts of documentation relating to the project, including
 ## Quick Start 
 We're currently working on various initiatives to make starting with OpenMAMA easier. This includes RPM packaging and updated quick start documentation. 
 
-The current version of the quick start guide can be found [[Quick start guide|here]].
+The current version of the quick start guide can be found [[here|Quick Start Guide]].
 
 ## Continuous Integration Environment
 The latest version of the continuous integration environment can be found at http://ci.openmama.org.
