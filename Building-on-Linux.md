@@ -1,4 +1,3 @@
-# Table Of Contents
 * [[Dependencies|Building-on-Linux#dependencies]]
  * [[Build Tools|Building-on-Linux#build-tools]]
  * [[Additional Libraries|Building-on-Linux#additional-libraries]]
