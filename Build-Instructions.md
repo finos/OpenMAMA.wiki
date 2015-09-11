@@ -5,3 +5,5 @@ OpenMAMA has recently completed a transition from the autotools build system to 
 
 [[Building on Windows]]
 
+[[Building with Visual Studio]]
+
