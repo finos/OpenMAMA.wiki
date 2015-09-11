@@ -320,4 +320,4 @@ And to carry out the deletion:
 # Next Steps
 At this stage you should have a complete OpenMAMA build, installed in the location of your choice, including with a version of the Qpid Proton middleware bridge. 
 
-The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick Start Guide|Quick_start_guide#Running_OpenMAMA|quick start guide]].
+The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick Start Guide|Quick Start Guide]].
