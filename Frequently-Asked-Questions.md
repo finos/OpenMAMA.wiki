@@ -1,22 +1,20 @@
-Frequently asked questions and answers:
-[[_TOC_]]
 ###Is OpenMama 2.x wire compatible with 1.x?
 
 Yes. The wire level protocols are defined by the middlewares and message formats that OpenMAMA supports. If you are using the the underlying libraries, e.g. Avis, then OpenMAMA will be backwards compatible.
 
 ###What component / function provides the parsed values from mama.properties?
 
-_mama_open()_ by default attempts to load properties from $WOMBAT_PATH/mama.properties. 
+**_mama_open()_** by default attempts to load properties from <tt>$WOMBAT_PATH/mama.properties</tt>. 
 
-_mama_openWithProperties(path, filename)_ initializes OpenMAMA reading the properties from path/filename rather than $WOMBAT_PATH/mama.properties.
+**_mama_openWithProperties(path, filename)_**initializes OpenMAMA reading the properties from path/filename rather than $WOMBAT_PATH/mama.properties.
 
-_mama_getProperty(const char* name)_ returns the property value given the property name. 
+**_mama_getProperty(const char* name)_** returns the property value given the property name. 
 
-_mama_setProperty(...)_ alows applications to set/modify properties prgramatically.
+**_mama_setProperty(...)_** alows applications to set/modify properties prgramatically.
 
-_mama_setPropertiesFromFile(path, filename)_ loads additional properties from the specfied file.
+**_mama_setPropertiesFromFile(path, filename)_** loads additional properties from the specfied file.
 
-common/c_cpp/src/c/property.h defines the low level interface for manipulating property files. It uses the flex grammar defined in common/.../c/properties.l to parse properties files.
+<tt>common/c_cpp/src/c/property.h</tt> defines the low level interface for manipulating property files. It uses the flex grammar defined in <tt>common/.../c/properties.l</tt> to parse properties files.
 
 ###How does my bridge access configuration in mama.properties?
 
@@ -34,15 +32,15 @@ I suggest that you create <tt>properties.h</tt> file for your bridge with macros
 
 Currently the Avis message and Qpid proton message payloads are the only open source payload implementations. Since payloads are not dependent on middlewares, it should be possible to use these payloads with other middleware bridges. 
 
-There are of course other potential FOSS payload implementations, with one interesting possibility being [http://developers.google.com/protocol-buffers/ Google Protocol Buffers].
+There are of course other potential FOSS payload implementations, with one interesting possibility being [Google Protocol Buffers](http://developers.google.com/protocol-buffers/).
 
 ###Does OpenMAMA come with the messaging engine that manages the event loop, queues, queue monitoring, quality of service detection, etc. or does that all (or some of it) have to be provided by the bridge implementation?
 
-MAMA currently contains default implementations for queues and timers, contained within the **_Common**_ libraries of OpenMAMA. We have also considered adding a default implementation for IO Events, as well as certain other core functionality, which is likely to be based on that implemented within the Qpid Proton bridge. Since most applications do not use IO Events, implementing them is optional.
+MAMA currently contains default implementations for queues and timers, contained within the of **_OpenMAMA common_** libraries. We have also considered adding a default implementation for IO Events, as well as certain other core functionality, which is likely to be based on that implemented within the Qpid Proton bridge. Since most applications do not use IO Events, implementing them is optional.
 
 ###How do I clean the build?  I noticed that there are object files all over the place next to my source files. How do I get rid of these?
 
-In most instances, _scons -c_ should clean up the entire build.
+In most instances, <tt>scons -c</tt> should clean up the entire build. Failing that you can use <tt>git clean -f</tt> but be careful as this will delete files that arn't tracked! use <tt>git clean</tt> to check what would be deleted.
 
 ### Have we considered separating bridges from the OpenMAMA project? Related: how do we configure OpenMAMA to build with multiple bridges, or one bridge but not another?
 
