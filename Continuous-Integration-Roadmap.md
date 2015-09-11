@@ -1,3 +1,4 @@
+![](images/Stage5_6.jpg)
 The OpenMAMA / OpenMAMDA project is set to increase the developer community to multiple contributors, drawn from sponsoring organizations as well as possible independent/individual contributions from developers with an interest in the field.
 
 # The end-goal 
