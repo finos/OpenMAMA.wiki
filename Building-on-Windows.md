@@ -184,4 +184,4 @@ scons -c
 
 # Conclusion
 
-At this stage you should have a complete OpenMAMA build, including with a version of the Qpid Proton middleware bridge. The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick Start Guide|Quick_start_guide#Running_OpenMAMA]].
+At this stage you should have a complete OpenMAMA build, including with a version of the Qpid Proton middleware bridge. The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick Start Guide]].
