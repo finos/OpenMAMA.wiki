@@ -15,7 +15,7 @@ To compile using scons on windows, you'll require:
 * [Cmake](http://www.cmake.org/cmake/resources/software.html) as a build tool for qpid proton middleware. Latest stable installer is recommended.
 * [Jave JDK](http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html#javasejdk) as a build tool / runtime for the Java flavours of OpenMAMA
 * [Flex](http://gnuwin32.sourceforge.net/packages/flex.htm) is required to generate some of the OpenMAMA source files. Using the installer is recommended.
-* [Libevent](http://libevent.org/) is required for the OpenMAMA Qpid Proton bridge (must be 1.4.x). No binary release available, so needs to be compiled, see the [[Building Libevent]] page.
+* [Libevent](http://libevent.org/) is required for the OpenMAMA Qpid Proton bridge (must be 1.4.x). No binary release available, so needs to be compiled, see the [[Building Libevent|building-on-windows|libevent]] page.
 * [Qpid Proton](https://qpid.apache.org/proton/) is required for the OpenMAMA Qpid Proton bridge (Versions 0.7+ only). No binary release available, so needs to be compiled, See [[Building Qpid Proton]].
 
 # Build Instructions
