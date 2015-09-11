@@ -6,25 +6,25 @@ Yes. The wire level protocols are defined by the middlewares and message formats
 
 ###What component / function provides the parsed values from mama.properties?
 
-''mama_open()'' by default attempts to load properties from $WOMBAT_PATH/mama.properties. 
+_mama_open()_ by default attempts to load properties from $WOMBAT_PATH/mama.properties. 
 
-''mama_openWithProperties(path, filename)'' initializes OpenMAMA reading the properties from path/filename rather than $WOMBAT_PATH/mama.properties.
+_mama_openWithProperties(path, filename)_ initializes OpenMAMA reading the properties from path/filename rather than $WOMBAT_PATH/mama.properties.
 
-''mama_getProperty(const char* name)'' returns the property value given the property name. 
+_mama_getProperty(const char* name)_ returns the property value given the property name. 
 
-''mama_setProperty(...)'' alows applications to set/modify properties prgramatically.
+_mama_setProperty(...)_ alows applications to set/modify properties prgramatically.
 
-''mama_setPropertiesFromFile(path, filename)'' loads additional properties from the specfied file.
+_mama_setPropertiesFromFile(path, filename)_ loads additional properties from the specfied file.
 
 common/c_cpp/src/c/property.h defines the low level interface for manipulating property files. It uses the flex grammar defined in common/.../c/properties.l to parse properties files.
 
 ###How does my bridge access configuration in mama.properties?
 
-Bridges should use ''mama_getProperty()'' to access properties. Bridges should prefix all properties with <tt>"mama.<bridge_name>"</tt>. The canonical form is <tt>"mama.<bridge_name>.<category>.[<name>].property"</tt>. The optional name allows for multiple <tt>"named"</tt> configurations. For example, <tt>mama.some_middleware.transport.my_transport.broker_address=127.0.0.1</tt> defines the broker address for a transported named <tt>"my_transport" on some_middleware</tt>.
+Bridges should use _mama_getProperty()_ to access properties. Bridges should prefix all properties with <tt>"mama.<bridge_name>"</tt>. The canonical form is <tt>"mama.<bridge_name>.<category>.[<name>].property"</tt>. The optional name allows for multiple <tt>"named"</tt> configurations. For example, <tt>mama.some_middleware.transport.my_transport.broker_address=127.0.0.1</tt> defines the broker address for a transported named <tt>"my_transport" on some_middleware</tt>.
 
 ###Do I have to parse the strings myself, or can I provide just the components I need such as the final token that identifies the actual setting I need?
 
-The properties parser only knows how to parse the file into name value pairs so bridges need to interpret the resulting value strings. There are a few helper functions like ''strtobool()'' in <tt>common/.../c/wombat/strutils.h</tt>; however it might be nice to start building a well defined library of property parsers/validators standard types (IP addresses, integers, comma delimited lists, etc.).
+The properties parser only knows how to parse the file into name value pairs so bridges need to interpret the resulting value strings. There are a few helper functions like _strtobool()_ in <tt>common/.../c/wombat/strutils.h</tt>; however it might be nice to start building a well defined library of property parsers/validators standard types (IP addresses, integers, comma delimited lists, etc.).
 
 ###How / where do I define the configuration parameters that are settable in mama.properties?
 
@@ -38,17 +38,17 @@ There are of course other potential FOSS payload implementations, with one inter
 
 ###Does OpenMAMA come with the messaging engine that manages the event loop, queues, queue monitoring, quality of service detection, etc. or does that all (or some of it) have to be provided by the bridge implementation?
 
-MAMA currently contains default implementations for queues and timers, contained within the '''''Common''''' libraries of OpenMAMA. We have also considered adding a default implementation for IO Events, as well as certain other core functionality, which is likely to be based on that implemented within the Qpid Proton bridge. Since most applications do not use IO Events, implementing them is optional.
+MAMA currently contains default implementations for queues and timers, contained within the **_Common**_ libraries of OpenMAMA. We have also considered adding a default implementation for IO Events, as well as certain other core functionality, which is likely to be based on that implemented within the Qpid Proton bridge. Since most applications do not use IO Events, implementing them is optional.
 
 ###How do I clean the build?  I noticed that there are object files all over the place next to my source files. How do I get rid of these?
 
-In most instances, ''scons -c'' should clean up the entire build.
+In most instances, _scons -c_ should clean up the entire build.
 
 ### Have we considered separating bridges from the OpenMAMA project? Related: how do we configure OpenMAMA to build with multiple bridges, or one bridge but not another?
 
 We have considered the ability to build out of tree middleware and payload bridges, and this should indeed be possible, though at present we do not provide a SConstruct/SConscript which provides the ability. 
 
-Building multiple in tree middleware bridges is as simple as passing a comma separated list to the ''middleware'' argument of a scons line. For example, the following will build the Qpid Proton and Avis middleware and payload bridges:
+Building multiple in tree middleware bridges is as simple as passing a comma separated list to the _middleware_ argument of a scons line. For example, the following will build the Qpid Proton and Avis middleware and payload bridges:
 
 <pre>
 scons middleware=avis,qpid
