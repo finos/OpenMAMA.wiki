@@ -53,22 +53,17 @@ Modify the Makefile to allow for Google Test generation of XML output – usuall
 
 Onboard the existing code structure to Jenkins as a “free-style” job, running the targets for unit and regressions tests on each change (example below runs the target from the Makefile snippet above):
 
-[[File:Stage1_2.jpg|frame|none|600x180px]]
-
+![Stage_1_2.jpg](images/Stage1_2.jpg)
 
 Publish the test results from Google Test, as well as JUnit tests from the Java build – note that Jenkins allows multiple results files to be collected and published:
 
-[[File:Stage1_3.jpg|frame|none|600x110px]]
-
+![Stage_1_3.jpg](images/Stage1_3.jpg)
 
 As a result of this configuration, the build will be marked as “unstable” on test failure, and the build history page will show test result trends, as shown outlined (annotation by us, not Jenkins...):
 
-[[File:Stage1_4.jpg|frame|none|600x340px]]
-
+![Stage_1_4.jpg](images/Stage1_4.jpg)
 
 Jenkins also has a UI that allows for a drilldown into test results on the web console – although many developers will use the build logs.
-
-
 
 ## Stage 2 – Add Code Coverage measures for Java and C/C++ builds
 
@@ -76,38 +71,31 @@ Leveraging the configuration created in the previous step, add code coverage mea
 
 Add a target to your Makefile to generate the coverage reports using lcov - Make will flow the target-local $(PROFILE_FLAGS) variable to the dependent targets, meaning that compilation will be parameterised with the additional flags when the coverage target is run:
 
-[[File:Stage2_1.jpg|frame|none|448x348px]]
-
+![Stage_2_1.jpg](images/Stage2_1.jpg)
 
 Flow the PROFILE_FLAGS through the dependent targets, for example, we concatenate them to other CXXFLAGS:
 
-[[File:Stage2_2.jpg|frame|none|300x200px]]
-
+![Stage_2_2.jpg](images/Stage2_2.jpg)
 
 ...and these are picked up by the pattern rule we defined for C++ sources:
 
-[[File:Stage2_3.jpg|frame|none|170x50px]]
-
+![Stage_2_3.jpg](images/Stage2_3.jpg)
 
 Now simply modify the CI job configuration to run clean coverage as the targets where this was previously clean test:
 
-[[File:Stage2_4.jpg|frame|none|400x140px]]
-
+![Stage_2_4.jpg](images/Stage2_4.jpg)
 
 When the coverage reports are generated, this forms a navigable HTML report, organised by source folders and classes:
 
-[[File:Stage2_5.jpg|frame|none|400x140px]]
-
+![Stage_2_5.jpg](images/Stage2_5.jpg)
 
 If the coverage drops, the results should be visible on the summary page:
 
-[[File:Stage2_6.jpg|frame|none|400x164px]]
-
+![Stage_2_6.jpg](images/Stage2_6.jpg)
 
 As well as the “gap” being visible on the source view:
 
-[[File:Stage2_7.jpg|frame|none|400x217px]]
-
+![Stage_2_7.jpg](images/Stage2_7.jpg)
 
 Open questions:
 * Ok, but coverage for which tests ?  The unit tests, or the integration/regression tests ?  Or both ?  They’ll cover some of the same code...should the coverage be reported separately, or layered somehow ?
@@ -123,23 +111,19 @@ Further building on the investment in CI test execution from the previous two st
 
 Add a target to the Makefile to run the unit tests executable using Valgrind as a harness:
 
-[[File:Stage3_1.jpg|frame|none|260x170px]]
-
+![Stage_3_1.jpg](images/Stage3_1.jpg)
 
 Configure the CI server to run the test excecution via Valgrind, mark the build as failed if definite leaks are detected – the example below does a simple grep of the output for a “memory definitely leaked” message.  
 
-[[File:Stage3_2.jpg|frame|none|260x180px]]
-
+![Stage_3_2.jpg](images/Stage3_2.jpg)
 
 Configure this to be staged from the core commit build, so a follow-on pass after the initial, fast feedback:
 
-[[File:Stage3_3.jpg|frame|none|200x110px]]
-
+![Stage_3_3.jpg](images/Stage3_3.jpg)
 
 If the configuration is right, the build should be tripped by any commit that regresses the build in respect of memory usage:
 
-[[File:Stage3_4.jpg|frame|none|200x180px]] 
-
+![Stage_3_4.jpg](images/Stage3_4.jpg)
 
 ..with the results visible by a hyperlinked report on the build page:
 
@@ -200,36 +184,29 @@ Both of these tools are directly supported by Jenkins plugins, allowing trend gr
 
 For the makefile, add a target to run CCCC:
 
-[[File:Stage4_1.jpg|frame|none|245x165px]] 
-
+![Stage_4_1.jpg](images/Stage4_1.jpg)
 
 ...and another target to run the CppCheck tool:
 
-[[File:Stage4_2.jpg|frame|none|242x128px]]
-
+![Stage_4_2.jpg](images/Stage4_2.jpg)
 
 In both cases these are “free standing” targets, just running the tool against the sources and outputting to their respective files – although it’s possible to make the Makefile execution fail if issues are found.
 
 Configure the Jenkins plugins to pick up on the output of the two tools.  The example shown is for CppCheck – the CCCC options are similar:
 
-[[File:Stage4_3.jpg|frame|none|150x80px]]
- 
+![Stage_4_3.jpg](images/Stage4_3.jpg)
 
 The CppCheck results can be browsed inside Jenkins, drilling down to the code location where the problem is detected:
 
-[[File:Stage4_4.jpg|frame|none|320x260px]] 
-
+![Stage_4_4.jpg](images/Stage4_4.jpg)
 
 CCCC can also publish an HTML-format report showing the key size and complexity metrics<ref>Although we don’t think even CCCC’s creator would describe it as aesthetically pleasing</ref>:
 
-[[File:Stage4_5.jpg|frame|none|360x280px]] 
-
+![Stage_4_5.jpg](images/Stage4_5.jpg)
 
 Finally, stage the build so that the analysis runs as a follow-on from the core commit build – the aim, as before, is to keep the commit build fast and uncluttered:
 
-[[File:Stage4_6.jpg|frame|none|340x90px]] 
-
-
+![Stage_4_6.jpg](images/Stage4_6.jpg)
 
 ## Stage 5 – New Regression Test Implementation using Robot Framework, and an ATDD approach
 
@@ -257,33 +234,27 @@ The Python Robot framework is the best fit for OpenMAMA:
 
 In Robot, we can specify tests using plain text<ref>This example shows the syntax highlighting offered by robot-mode.el – an emacs mode for editing Robot fixture specifications - https://github.com/sakari/robot-mode </ref>  (as one of the test format options), this example below in a BDD style<ref>From the “Monopoly Game” Kata - http://schuchert.wikispaces.com/Monopoly%28r%29</ref> :
 
-[[File:Stage5_1.jpg|frame|none|350x300px]]
-
+![Stage_5_1.jpg](images/Stage5_1.jpg)
 
 Good practice is to factor out a scripting layer forming a domain-specific language (of sorts) consisting of a keyword library and Python code to support it.  This promotes the use of a common vocabulary allowing re-use of building blocks across multiple tests:
 
-[[File:Stage5_2.jpg|frame|none|300x250px]]
-
+![Stage_5_2.jpg](images/Stage5_2.jpg)
 
 The supporting Python fixture code provides the bridge to the C/C++ implementation:
 
-[[File:Stage5_3.jpg|frame|none|260x200px]]
-
+![Stage_5_3.jpg](images/Stage5_3.jpg)
 
 Finally, with the Boost Python bindings exposing the OpenMAMA/OpenMAMDA API – perhaps selectively, with some facade code to simplify consumption from Python test fixture code:
 
-[[File:Stage5_4.jpg|frame|none|260x160px]]
-
+![Stage_5_4.jpg](images/Stage5_4.jpg)
 
 Run the pybot runner against the specification from your Makefile:
 
-[[File:Stage5_5.jpg|frame|none|260x160px]] 
-
+![Stage_5_5.jpg](images/Stage5_5.jpg)
 
 And Robot will output an HTML-format report with summaries and error messages out of your test suite:
 
-[[File:Stage5_6.jpg|frame|none|330x260px]] 
-
+![Stage_5_6.jpg](images/Stage5_6.jpg)
 
 Open questions:
 
