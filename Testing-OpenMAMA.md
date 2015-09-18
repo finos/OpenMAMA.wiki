@@ -1,3 +1,3 @@
-work in progress! 
+[[OpenMAMA Unit Tests]]
 
-see http://wiki.openmama.org/index.php/Testing_OpenMAMA
+[[OpenMAMA Regression Tests]]
