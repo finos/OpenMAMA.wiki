@@ -1,0 +1,114 @@
+The following document describes the release process OpenMAMA has adopted for point (2.3.x) and minor version releases (2.x.0). The contents '''do not''' apply to major releases, which will have their own release plan and schedule. 
+
+# Deciding on a New Release
+
+In general OpenMAMA will target a new release every 3-6 months, dependent on the changes which have been implemented in the interim. The decision will be made by the maintainer, in conjunction with discussion in the community. Implementation of significant functionality will likely decrease the release interval.
+
+# Notification
+
+Once a new release has been planned, a notification will be sent to the OpenMAMA Developers mailing list, which will inform users of the intended release, the version number, the contents of the release, and the release plan. This will also include indicative timing for the various stages of the release.
+
+# Release Branch
+
+Once a release has been announced, the release manager shall prepare the initial release candidate. Typically this will involve branching from the HEAD of the next branch, though branching from an earlier point may be considered if appropriate. The release branch shall be named for the intended release number (not for the release candidate number):
+
+```
+git checkout next
+git checkout -b OpenMAMA-<RELEASE-NUMBER>
+git push -u origin OpenMAMA-<RELEASE-NUMBER>
+```
+
+Once the release branch has been made, the README, mama/VERSION.scons and mamda/VERSION.scons files should all be updated to indicate the new release version. The release branch should then be tagged as the first release candidate - RC1:
+```
+git checkout OpenMAMA-<RELEASE-NUMBER>
+git tag OpenMAMA-<RELEASE-NUMBER>-rc1
+git push origin OpenMAMA-<RELEASE-NUMBER>-rc1
+```
+# Release Artifacts
+
+Once the tagging is complete, the standard release artifacts should be prepared and uploaded to the OpenMAMA website.
+
+**Note:** We're aiming to move much of this process to the CI environment following the next release, which will remove much of the manual process for preparing a release.
+
+## Linux RPM 
+
+The Linux RPM's can be built using a standard RPM build script and SPEC file, which reside in the OpenMAMA git repository under the 'release_scripts' directory.
+```
+$ ./openmama-rpm.sh -v <RELEASE-NUMBER>
+```
+
+This command creates a full build environment, clones the OpenMAMA repo, checks out the appropriate branch, then proceeds with the rpmbuild. Once this has been completed, it uses the mock command to generate new RPM's for various platforms, within a CHROOT (which ensures the subsequent RPM's are cleanly generated without any missing dependencies).
+
+Once this is complete, the x86, x86_64 and source RPM's, along with a source tarball and x86_64 binary tarball, should all be available within the distribution folder.
+
+## Windows Dynamic Build
+
+The OpenMAMA dynamic build can be generated on a Windows platform by calling the standard build batch file (which will again be added to the OpenMAMA git repository once the migration to CI has been completed). Note this assumes you are building within a pre-prepared environment where the core OpenMAMA dependencies have already been addressed. You may wish to alter the variables set at the top of the script if you install locations differ from the defaults.
+
+```
+$ openmama-build.bat
+```
+
+This command creates a new build folder, clones the OpenMAMA repo, checks out the appropriate branch, then proceeds with calling scons for both dynamic and dynamic-debug build types. The resultant build can then be packaged up for a release. 
+
+**Note:** The present build process produces only WIN32 builds (using target_arch=x86) due to lack of testing of Qpid Proton 0.7. This is likely to change in the near future, and the script should be enhanced to generate both x86 and x86_64 builds.
+
+**Note:** At present the build process doesn't automatically Zip the generated folders, though again this should be enhanced during the CI migration.
+
+# Test Period
+
+The test period for OpenMAMA releases will generally be around two weeks, though this may be extended for particularly large or complex releases. 
+
+Once the release artifacts have been prepared, the test period will begin. An email should be sent by the release manager to the list indicating the location of the test builds, and instructions for those accessing through git. A brief overview of the targeted test areas should also be included.
+
+If the release contains specific functionality which the release manager would like to see tested, they should indicate this now, including specific details of tests which need to be run. 
+
+## Raising Issues 
+
+If during the process one of the testers determines that there is an issue, this should be raised as a GitHub issue.  
+
+An effort should then be made to check if this is a regression in behaviour, or an existing bug. Regressions will always be considered blockers for release, and thus must be fixed. Existing bugs may block the release if they have a significant severity. Once those bugs have been assessed, appropriate changes may be implemented to resolve them.
+
+## Release Candidates 
+
+Should a number of changes be required during the testing of an RC, the release manager may decide to produce a new Release candidate. This will follow the same process as that documented above, whereby the release branch will be tagged, and new artifacts will be generated. A notice will then be sent to the lists indicating the availability of the new artifacts and their location. Testing will then continue on this release candidate.
+```
+git checkout OpenMAMA-<RELEASE-NUMBER>
+git tag OpenMAMA-<RELEASE-NUMBER>-rc<x>
+git push origin OpenMAMA-<RELEASE-NUMBER>-rc<x>
+```
+
+# Release
+
+Once the test period has been completed, and existing issues have either been resolved, or categorised as non-blocking, the release manager will prepare for the final release. 
+
+The first stage is to gain community and maintainer sign-off. Therefore, and email will be sent to the developer mailing list asking for last feedback, and requesting maintainer approval. If both agree that the release is good, the release process shall continue.
+
+## Release Process 
+The first step following acceptance is to merge the release branch into the next and master branches, and tag the merge as the release:
+
+```
+git checkout master
+git merge OpenMAMA-<RELEASE-NUMBER>
+git tag OpenMAMA-<RELEASE-NUMBER>-release
+git push origin OpenMAMA-<RELEASE-NUMBER>-release
+git checkout next
+git merge OpenMAMA-<RELEASE-NUMBER>
+```
+
+From then, we need to generate the various release artifacts, following the process above.
+
+Once the artifacts have been created and uploaded to the OpenMAMA website, the site itself should be updated:
+
+* Scroll pane should be updated with the latest release.
+* Buttons should be updated to point.
+* Blog announcing the release should be written.
+* Documentation should be updated with latest versions of docs.
+* New release should be added to releases page, including links to associated artifacts. 
+* Packages page should be updated.
+
+# Release Announcement 
+
+Once everything else has been prepared, the release announcement should be made. This should go to the OpenMAMA Users, Dev and Announcements mailing list, and should contain an overview of the changes, a link to the announcement blog post, and a link to the releases page.
+
+An announcement for the release should also be added to the OpenMAMA Twitter account.
