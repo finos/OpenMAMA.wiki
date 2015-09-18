@@ -1,11 +1,10 @@
 The purpose of this document is to clarify the process by which a newly developed bridge may be incorporated into OpenMAMA. This includes both the actual code changes required as well as the submission process.
-<!--
+
 # Submission Guidelines 
 * Enumeration requests are submitted to the OpenMAMA-Dev mailing list. This request should contain the enum and enum value requested, and in the case of middleware requests, the string also.
 * Along with the information above, a short description of the intended use of the enumeration should also be included. It remains the right of the code maintainer to deallocate enumerations and make corresponding changes to the OpenMAMA source code if it is felt that the intention of the allocation was not that of participation in the OpenMAMA community.
-* After receiving a reply confirming the allocation of enumerations, a patch must be submitted (see [[Submission Guidelines]]) which makes the changes to OpenMAMA source code implementing the enumerations allocated.
+* After receiving a reply confirming the allocation of enumerations, a patch must be submitted (see [[Submission Process]]) which makes the changes to OpenMAMA source code implementing the enumerations allocated.
 * This patch submission must be completed within a month of receiving the confirmation of the enumeration allocation. If this is not the case the enumeration will be come available for allocation to the next request submitted to the mailing list.
--->
 
 # Code Integration
 ## Middleware 
@@ -171,7 +170,7 @@ mamaPayload_convertToString (mamaPayloadType payloadType) {
     } 
 }
 ```
-Once these changes are made and committed to your local Git repository, you will need to submit them. For information on submitting changes to OpenMAMA see [[here|Submission Process]]
+Once these changes are made and committed to your local Git repository, you will need to submit them. For information on submitting changes to OpenMAMA see [[here|Submission Process]].
 
 <!--
 # Patch Guidelines
