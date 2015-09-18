@@ -2,7 +2,7 @@ The following document details the development process adhered to by the OpenMAM
 
 # Repository Branches
 ## Main Branches 
-The development process followed by OpenMAMA is inspired by a number of those already followed by other open source communities, and as such should be familiar to developers who have experience of other projects. Our core repository contains two primary branches - [[master]] and [[next]] - which contain the latest release and development code respectively. 
+The development process followed by OpenMAMA is inspired by a number of those already followed by other open source communities, and as such should be familiar to developers who have experience of other projects. Our core repository contains two primary branches - **master** and **next** - which contain the latest release and development code respectively. 
 
 ### master
 The HEAD of the master branch is considered the current production release of the OpenMAMA project - this code is considered stable, feature complete, and has undergone some community testing to resolve any outstanding issues. 
