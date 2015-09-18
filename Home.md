@@ -27,7 +27,6 @@ Our bridge development documentation is continuously evolving, and should be use
 * [[Development process]]
 * [[Commit Guidelines]]
 * [[Submission Process]]
-* [[Patch review process]]
 * [[Release process]]
 * [[Bridge Incorporation Guidelines]]
 * [[Reference Bridge]]
