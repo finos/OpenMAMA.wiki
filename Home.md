@@ -26,7 +26,7 @@ Our bridge development documentation is continuously evolving, and should be use
 # OpenMAMA Development Process
 * [[Development process]]
 * [[Commit Guidelines]]
-* [[Patch submission]]
+* [[Submission Process]]
 * [[Patch review process]]
 * [[Release process]]
 * [[Bridge Incorporation Guidelines]]
