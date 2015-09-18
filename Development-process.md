@@ -1,4 +1,4 @@
-The following document details the development process adhered to by the OpenMAMA project, including outlining the release strategy employed by the project, and providing an overview of the steps which will be followed when a new release is prepared. It assumes readers will be familiar with the [http://git-scm.com/ git] source control system, in particular it's branching and tag management tools. The OpenMAMA [[Git cheatsheet]] may be used as a reference for some of the steps followed.
+The following document details the development process adhered to by the OpenMAMA project, including outlining the release strategy employed by the project, and providing an overview of the steps which will be followed when a new release is prepared. It assumes readers will be familiar with the [Git](http://git-scm.com/) source control system, in particular it's branching and tag management tools.
 
 # Repository Branches
 ## Main Branches 
@@ -57,11 +57,10 @@ At this point it may be necessary to resolve any merge conflicts which have aris
 
 When you have completed feature development, the next stage is to merge your current branch into a pull request branch. 
 
-<code>
+```
 git checkout -b pull_req_branch origin/next     // Checkout the branch 
 git cherry-pick sha_of_commit         //cherry-pick changes across to pull req branch (repeat as necessary).
-</code>
-
+```
 At this point you should  open a pull request for review and merging into <tt>next</tt>.
 
 ## Review & Acceptance
