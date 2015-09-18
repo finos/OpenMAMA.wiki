@@ -48,8 +48,7 @@ As Illustrated in Figure 2, below are the core components, messaging bridge must
 
 The messaging bridge consists of functions that fall into nine major categories: initialization, transport, queuing, IO (events on file descriptors), timers, subscriptions, request reply (subinitial), publishing, and message handling.
 
-[[File:OpenMAMA_Bridge_Architecture.JPG|frame|center|600x300px|Figure 2. OpenMAMA Bridge Architecture]]
-
+![Figure 1](images/bridge-documentation-1.jpg)
 
 # Initialization
 
