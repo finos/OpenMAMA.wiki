@@ -1,3 +1,10 @@
+* [referenceBridgeFunctions.h](Reference Bridge#referenceBridgeFunctions.h)
+* [bridge.c](Reference Bridge#bridce.c)
+* [inbox.c](Reference Bridge#inbox.c)
+* [io.c](Reference Bridge#io.c)
+* [msg.c](Reference Bridge#msg.c)
+* [publisher.c](Reference Bridge#publisher.c)
+* [queue.c](Reference Bridge#queue.c)
 
 This is an example illustrating the structure of a middleware bridge. Please note that this is an initial version and will be further developed to include sudo code and information on the intended use of each function.
 
@@ -432,8 +439,10 @@ This is an example illustrating the structure of a middleware bridge. Please not
  extern mama_status
  refBridgeMamaMsgImpl_setAttributesAndSecure (msgBridge msg, void* attributes, uint8_t secure);
  
+```
 
-==bridge.c==
+# bridge.c
+```
   #define BRIDGE_VERSION "1.0"
  #define BRIDGE_NAME "ref"
  
@@ -499,9 +508,10 @@ This is an example illustrating the structure of a middleware bridge. Please not
  {
     return MAMA_STATUS_PLATFORM;
  }
+```
 
-==inbox.c==
-
+# inbox.c
+```c
  #include <uuid/uuid.h>
  #include <mama/mama.h>
  #include <bridge.h>
@@ -564,8 +574,10 @@ This is an example illustrating the structure of a middleware bridge. Please not
  {
      return MAMA_STATUS_PLATFORM;
  }
+```
 
-==io.c==
+# io.c
+```c
  #include <mama/mama.h>
  #include <mama/io.h>
  #include <bridge.h>
@@ -600,11 +612,10 @@ This is an example illustrating the structure of a middleware bridge. Please not
  {
      return MAMA_STATUS_NOT_IMPLEMENTED;
  }
- 
-
+```
 
 # msg.c
-```
+```c
  #include <stdlib.h>
  #include <string.h>
  #include <mama/mama.h>
@@ -713,8 +724,8 @@ This is an example illustrating the structure of a middleware bridge. Please not
      return MAMA_STATUS_NOT_IMPLEMENTED;
  }
 
-==publisher.c==
-
+# publisher.c
+```c
  #include <string.h>
  #include <mama/mama.h>
  #include <mama/inbox.h>
@@ -824,9 +835,9 @@ This is an example illustrating the structure of a middleware bridge. Please not
  {
      return MAMA_STATUS_NOT_IMPLEMENTED;
  }
-
-==queue.c==
- 
+```
+# queue.c
+```c
  #include <mama/mama.h>
  #include <bridge.h>
  #include "referencebridgefunctions.h"
@@ -945,3 +956,4 @@ This is an example illustrating the structure of a middleware bridge. Please not
  {
      return MAMA_STATUS_NOT_IMPLEMENTED;
  }
+```
