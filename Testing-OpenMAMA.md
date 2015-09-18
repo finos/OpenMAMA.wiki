@@ -1,3 +1,3 @@
-[[OpenMAMA Unit Tests]]
+[[Unit Testing]]
 
-[[OpenMAMA Regression Tests]]
+[[Regression Testing]]
