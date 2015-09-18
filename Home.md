@@ -29,6 +29,6 @@ Our bridge development documentation is continuously evolving, and should be use
 * [[Patch submission]]
 * [[Patch review process]]
 * [[Release process]]
-* [[Bridge incorporation guidelines]]
+* [[Bridge Incorporation Guidelines]]
 * [[Feature branch process]]
 * [[Continuous Integration]]
