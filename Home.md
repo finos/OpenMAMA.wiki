@@ -21,6 +21,7 @@ Our bridge development documentation is continuously evolving, and should be use
 * [[FAQ|Frequently Asked Questions]]
 * [[Qpid Bridge]]
 * [[Testing OpenMAMA]]
+* [[Bridge Documentation]]
 
 # OpenMAMA Development Process
 * [[Development process]]
