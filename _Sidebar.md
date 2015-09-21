@@ -5,6 +5,7 @@
 * [[Testing OpenMAMA]]
 * [Reference Material](https://github.com/OpenMAMA/OpenMAMA/wiki#reference-material)
 * [Development Process](https://github.com/OpenMAMA/OpenMAMA/wiki#openmama-development-process)
+* [[Submission Process]]
 
 # [openmama.org](http://www.openmama.org)
 * [What is OpenMAMA?](http://www.openmama.org/what-is-openmama/introduction-to-openmama)
