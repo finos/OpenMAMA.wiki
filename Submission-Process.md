@@ -18,8 +18,9 @@ For anyone not familiar with this workflow, a great tutorial example can be seen
  * Pull requests seen to contain multiple unrelated changes may be rejected or required to be split up into different pull requests (with their own branches).
 
 #### NOTES
-* Pull requests raised against the **OpenMAMA master branch** will not be accepted.
-* Similarly, **feature branches based off of the wrong branch** will not be accepted either.
+* All development **must be against the OpenMAMA::next branch**. This means that:
+ * Your feature branch must originate from HEAD of <tt>next</tt>.
+ * Your pull request must be raised against <tt>OpenMAMA::next</tt> 
 * Your changes should be tested by **running the unit tests** at a bare minimum before opening the pull request.
 
 #### Legacy patch submission process 
