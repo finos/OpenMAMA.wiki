@@ -2,7 +2,7 @@
 
 Going forward, the preferred method for submitting code to OpenMAMA will be through GitHub's *pull request* feature.
 
-For anyone not used to this workflow, a great tutorial example can be seen [here](http://yangsu.github.io/pull-request-tutorial/). 
+For anyone not familiar with this workflow, a great tutorial example can be seen [here](http://yangsu.github.io/pull-request-tutorial/). 
 
 #### Workflow summary
 * Fork the OpenMAMA repository to your own user acount.
@@ -12,6 +12,10 @@ For anyone not used to this workflow, a great tutorial example can be seen [here
  * The **[[unit tests|Unit Testing]] should run cleanly** at least. 
  * Basic pub/sub tests should be run also (see the **[[Quick Start Guide]]** for examples of what to run).
 * Once you're happy with your changes *and have tested them* open a pull request against the **OpenMAMA/next** branch.
+* Once the pull request is sent **don't develop any further changes on your feature branch!**
+ * Any further commits pushed to your fork's branch will automatically be included in the pull request.
+ * Pull request branch can be used for corrections/amendments necessary as a result of code review before acceptance into OpenMAMA.
+ * Pull requests seen to contain multiple unrelated changes may be rejected or required to be split up into different pull requests (with their own branches).
 
 #### NOTES
 * Pull requests raised against the **OpenMAMA master branch** will not be accepted.
