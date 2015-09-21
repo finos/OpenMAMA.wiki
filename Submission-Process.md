@@ -4,14 +4,21 @@ Going forward, the preferred method for submitting code to OpenMAMA will be thro
 
 For anyone not used to this workflow, a great tutorial example can be seen [here](http://yangsu.github.io/pull-request-tutorial/). 
 
-To summarize:
+#### Workflow summary
 * Fork the OpenMAMA repository to your own user acount.
 * On your own fork create a feature branch for your changes branching ***from the next branch***. This is important to isolate your changes making the review and acceptance process easier to maintain.
 * Commit as many times as you want to your feature branch. 
-* Build and test your changes. The [[unit tests|Testing OpenMAMA]] should run cleanly** at least. Basic pub/sub tests should be run also (see the **[[Quick Start Guide]]** for examples of what to run).
+* Build and test your changes. 
+ * The **[[unit tests|Unit Testing]] should run cleanly** at least. 
+ * Basic pub/sub tests should be run also (see the **[[Quick Start Guide]]** for examples of what to run).
 * Once you're happy with your changes *and have tested them* open a pull request against the **OpenMAMA/next** branch.
 
-NOTES:
+#### NOTES
 * Pull requests raised against the **OpenMAMA master branch** will not be accepted.
 * Similarly, **feature branches based off of the wrong branch** will not be accepted either.
 * Your changes should be tested by **running the unit tests** at a bare minimum before opening the pull request.
+
+#### Legacy patch submission process 
+In order to allow development where GitHub is not available, the legacy patch submission process will remain in place. 
+
+However, patches sent to a mailing list typically take longer to be processed and are more likely to not be noticed as mail traffic increases. As a result of this **only submissions via pull requests are guaranteed to be reviewed in a timely manner**. 
