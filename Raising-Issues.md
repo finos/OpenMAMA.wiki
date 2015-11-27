@@ -9,5 +9,5 @@ Please take the following into discussion when raising issues:
     * Example output.
 * If you're planning on working on the issue yourself, let us know!
     * Comment on the issue to limit duplication of effort.
-* Consider opening a [Pull Request](https://github.com/OpenMAMA/OpenMAMA/pulls?q=is%3Aopen+is%3Apr) instead if you already have code to look at.
+* Instead of an issue, consider opening a [Pull Request](https://github.com/OpenMAMA/OpenMAMA/pulls?q=is%3Aopen+is%3Apr) if you already have code to look at.
     * Keeps all relevant information on one page.
