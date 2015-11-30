@@ -6,7 +6,7 @@ CentOS                    | 6.X      | 4.4.4 | 2.12
 Red Hat Enterprise Linux  | 5.X      | 4.1.1 | 2.5
 Red Hat Enterprise Linux  | 6.X      | 4.4.4 | 2.12
 
-Although not strictly supported, OpenMAMA does run on other equivalent linux distros.
+Although not strictly supported, OpenMAMA does run on other equivalent Linux distros.
 As long as the gcc and libc versions are compatible with the above and OpenMAMA's 
 [dependancies](https://github.com/OpenMAMA/OpenMAMA/wiki/Building-on-Linux#dependencies) have been installed
 OpenMAMA should build and run.
