@@ -1,4 +1,7 @@
-# Linux
+## Support Lifecycle
+As OpenMAMA develops alongside infrastructures, the project aims to support platforms for as long as production support is widely available from it's providers. An example of this would be that of RHEL's first three [Production phases](https://access.redhat.com/support/policy/updates/errata), during which OpenMAMA will be supported.
+
+## Linux
 Distribution              | Version  | GCC   | LIBC
 ------------------------- | ---------| ----- | ----
 CentOS                    | 5.X      | 4.1.1 | 2.5
@@ -15,7 +18,7 @@ Distros known to work are:
 - Ubuntu
 - Fedora 
 
-# Windows
+## Windows
 Currently, the following Windows versions are supported:
 - Windows Server 2008 R2
 - Windows Server 2012
