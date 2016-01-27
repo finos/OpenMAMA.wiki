@@ -1,6 +1,6 @@
 # [[Home]]
 * [[Build Instructions]]
-* [[Platforms]]
+* [[Supported Platforms|Platforms]]
 * [[Quick Start Guide]]
 * [[FAQ|Frequently Asked Questions]]
 * [[Testing OpenMAMA]]
