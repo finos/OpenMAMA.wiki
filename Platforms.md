@@ -1,5 +1,5 @@
 ## Support Lifecycle
-As OpenMAMA develops alongside infrastructures, the project aims to support platforms for as long as production support is widely available from it's providers. An example of this would be that of RHEL's first three [Production phases](https://access.redhat.com/support/policy/updates/errata), during which OpenMAMA will be supported.
+As OpenMAMA develops alongside infrastructures, the project aims to support platforms for as long as production support is widely available from it's providers. An example of this would be that of RHEL's first three [production phases](https://access.redhat.com/support/policy/updates/errata), during which OpenMAMA will be supported.
 
 ## Linux
 Distribution              | Version  | GCC   | LIBC
