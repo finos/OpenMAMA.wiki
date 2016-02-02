@@ -3,10 +3,10 @@ _NOTE: Bridge loading functionality was changed as of OpenMAMA version 2.4.0 onw
 * [[Middleware bridge loading|Dynamic-Bridge-Loading#middleware-bridge-loading]]
 * [[Payload Bridge Loading|Dynamic-Bridge-Loading#payload-bridge-loading]]
 * [[Migrating bridges to dynamic loading implementation|Dynamic-Bridge-Loading#migrating-bridges-to-dynamic-loading-implementation]]
- * [[Middleware Bridges|Dynamic-Bridge-Loading#middleware-bridges]]
+* [[Middleware Bridges|Dynamic-Bridge-Loading#middleware-bridges]]
   * [[bridge initialization (bridge.c)|Dynamic-Bridge-Loading#bridge-initialization-bridgec]]
   * [[Function exports|Dynamic-Bridge-Loading#function-exports]]
- * [[Payload Bridges|Dynamic-Bridge-Loading#payload-bridges]]
+* [[Payload Bridges|Dynamic-Bridge-Loading#payload-bridges]]
   * [[bridge initialization (payload.c)|Dynamic-Bridge-Loading#bridge-initialization-payloadc]]
   * [[Function exports|Dynamic-Bridge-Loading#function-exports-1]]
 
