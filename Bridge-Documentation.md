@@ -64,15 +64,14 @@ Below are the core operations this main initialization component of this bridge 
 
 ## Initialize the bridge
 
-**Method:** ***myMiddlewareBridge_createImpl***
+_Note: This behaviour has been changed in favour of dynamic loading for OpenMAMA 2.4.0 onwards, see [[Dynamic Bridge Loading]] for details on how to implement dynamic loading for your middleware bridge._
+**Method:** ***myMiddlewareBridge_init***
 
-This method initializes the bridge; and allocates memory for both the *mamaBridge* object and the *myMidddlewareBridgeImpl* object. 
+This will be the first point of entry for the middleware bridge. It will be provided by mama with a pre-allocated
+middleware bridge struct and will be responsible for:
 
-Once the object is allocated, this method populates the *myMidddlewareBridgeImpl* object by invoking the <tt>INITIALIZE_BRIDGE</tt> method of the bridge interface that is exposed through the OpenMAMA API.
-
-This method also set the *myMidddlewareBridgeImpl* as a closure object to the *mamaBridge* object so that *myMidddlewareBridgeImpl* can be accessed by having access to the *mamaBridge* objects.
-
-The structure of the *myMidddlewareBridgeImpl* includes the references to the middleware and to the mamaTransport object.
+1) Properly initializing the preallocated struct with the middleware bridge implementation.
+2) Registering function pointer definitions with implementations for required and optional bridge functions.
 
 
 ## Open and Close the Bridge
