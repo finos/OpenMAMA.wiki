@@ -1,15 +1,15 @@
 _NOTE: Bridge loading functionality was changed as of OpenMAMA version 2.4.0 onwards. These changes must be implemented for middleware and payload bridges to remain compatible with OpenMAMA going forward._
 
-* [[Migration Summary Example|]]
- * [[Middleware Bridge|]]
- * [[Payload Bridge|]]
-* [[Code Walkthrough|]]
- * [[MAMA level|]]
-  * [[Middleware|]]
-  * [[Payload|]]
- * [[Bridge Level|]]
-  * [[Middleware Bridge|]]
-  * [[Payload Bridge|]]
+* [[Migration Summary Example|Dynamic-Bridge-Loading#migration-summary-example]]
+ * [[Middleware Bridge|Dynamic-Bridge-Loading#middleware-bridge]]
+ * [[Payload Bridge|Dynamic-Bridge-Loading#payload-bridge]]
+* [[Code Walkthrough|Dynamic-Bridge-Loading#code-walkthrough]]
+ * [[MAMA level|Dynamic-Bridge-Loading#mama-level-behaviour]]
+   * [[Middleware|Dynamic-Bridge-Loading#middleware]]
+    * [[Payload|Dynamic-Bridge-Loading#payload]]
+ * [[Bridge Level|Dynamic-Bridge-Loading#bridge-level-behaviour]]
+   * [[Middleware Bridge|Dynamic-Bridge-Loading#middleware-bridge-1]]
+    * [[Payload Bridge|Dynamic-Bridge-Loading#payload-bridge-1]]
 
 Previously, it was the responsibility of the bridge developer to handle the allocation and clean-up of loaded bridges.
 This has been deprecated in favour of dynamic bridge loading. This means that the new procedure for bridge loading is as follows:
