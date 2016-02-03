@@ -1,20 +1,63 @@
 _NOTE: Bridge loading functionality was changed as of OpenMAMA version 2.4.0 onwards. These changes must be implemented for middleware and payload bridges to remain compatible with OpenMAMA going forward._
 
-* [[Middleware bridge loading|Dynamic-Bridge-Loading#middleware-bridge-loading]]
-* [[Payload Bridge Loading|Dynamic-Bridge-Loading#payload-bridge-loading]]
-* [[Migrating bridges to dynamic loading implementation|Dynamic-Bridge-Loading#migrating-bridges-to-dynamic-loading-implementation]]
- * [[Middleware Bridges|Dynamic-Bridge-Loading#middleware-bridges]]
-   * [[bridge initialization (bridge.c)|Dynamic-Bridge-Loading#bridge-initialization-bridgec]]
-    * [[Function exports|Dynamic-Bridge-Loading#function-exports]]
- * [[Payload Bridges|Dynamic-Bridge-Loading#payload-bridges]]
-   * [[bridge initialization (payload.c)|Dynamic-Bridge-Loading#bridge-initialization-payloadc]]
-    * [[Function exports|Dynamic-Bridge-Loading#function-exports-1]]
+* [[Migration Summary Example|]]
+ * [[Middleware Bridge|]]
+ * [[Payload Bridge|]]
+* [[Code Walkthrough|]]
+ * [[MAMA level|]]
+  * [[Middleware|]]
+  * [[Payload|]]
+ * [[Bridge Level|]]
+  * [[Middleware Bridge|]]
+  * [[Payload Bridge|]]
 
 Previously, it was the responsibility of the bridge developer to handle the allocation and clean-up of loaded bridges.
 This has been deprecated in favour of dynamic bridge loading. This means that the new procedure for bridge loading is as follows:
 
+# Migration Summary Example
+## Middleware Bridge
+* Add a new function `_init` which carries out all initialization previously done in _create **except allocating the bridge**.
+```
+mama_status qpidBridge_init (void)
+{
+    mama_status status = MAMA_STATUS_OK;
+    /* The Qpid bridge actually doesn't need to begin any initialisation at this
+     * stage, thus can ignore this function.
+     */
 
-## Middleware bridge loading
+    return status;
+}
+```
+* Ensure all bridge functions are defined with `MAMAExpBridgeDLL` macro:
+```
+MAMAExpDLL                  #<-- Add decorator here for all functions to be loaded from the shared object.
+extern void
+qpidBridge_createImpl (mamaBridge* result);
+``` 
+
+## Payload Bridge
+* Add a `_init` function which carries out anything previously done in `_create` **except for allocating the bridge**.
+```
+mama_status
+qpidmsgPayload_init (char* identifier)
+{
+    *identifier = (char)MAMA_PAYLOAD_QPID;
+
+    return MAMA_STATUS_OK;
+}
+```
+
+* Ensure all bridge functions are defined with `MAMAExpBridgeDLL` macro:
+```
+MAMAExpBridgeDLL            #<-- Add decorator here for all functions to be loaded from the shared object.  
+mama_status
+qpidmsgPayload_createImpl      (mamaPayloadBridge* result, char* identifier);
+``` 
+
+
+# Code Walkthrough
+## MAMA level behaviour
+### Middleware
 - `mama_loadBridge()` will search for a shared object named `mama[MIDDLEWARE_NAME]impl.so` on the path and load it.
 - At this time, the shared object will be searched for a function definition named `[MIDDLEWARE_NAME]_init()`. If this is not found loading will fail!
 - If the _init function is found, **OpenMAMA will allocate a allocate a middleware bridge struct** and place it in the global searchable table
@@ -27,8 +70,7 @@ This has been deprecated in favour of dynamic bridge loading. This means that th
   to register function pointers used by mama to map to bridge implementation functions in the shared object. This function definition  is a good reference for 
   which functions must be implemented in a middleware bridge and which are optional.
 
-
-## Payload Bridge Loading
+### Payload
 Similarly to middleware bridges above:
 - Payload bridges are allocated by mama.
 - A shared object named  `mama[PAYLOAD_NAME]impl.so` is searched for and loaded.
@@ -38,12 +80,10 @@ Similarly to middleware bridges above:
 
 This will automatically be done for each of the default payload's specified for each loaded middleware. Alternatively a payload may be loaded using the `mama_loadPayload()` function.
 
-
-## Migrating bridges to dynamic loading implementation
-For both the middleware and payload implementations, we will be using the qpid bridges as an example.
-### Middleware Bridges
-#### bridge initialization (bridge.c)
-The older 'legacy' method lo loading the qpid bridge was done using ['qpidBridge_createImpl'](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/bridge/qpid/bridge.c#L64)
+## Bridge Level Behaviour
+### Middleware Bridge
+#### Legacy bridge initialisation 
+The older 'legacy' method for loading the qpid bridge was done using ['qpidBridge_createImpl'](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/bridge/qpid/bridge.c#L64)
 It was responsible for allocating the memory for the bridge implementation:
 ```
     /* Create the wrapping MAMA bridge */
@@ -67,8 +107,7 @@ It was responsible for allocating the memory for the bridge implementation:
     *result = (mamaBridge) bridge;
 }
 ```
-
-
+#### Dynamic Loading bridge initialisation
 Now, simply by adding a [`qpidBridge_init`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/bridge/qpid/bridge.c#L92) method, we change the qpid bridge to be managed by OpenMAMA:
 ```
 mama_status qpidBridge_init (void)
@@ -87,13 +126,13 @@ should be moved into  `_init` as **`_create` will no longer be called**.
 #### Function exports
 For compatibility with windows, all functions being mapped in the bridge need to be properly exported. This is done through the use of the `MAMAExpBridgeDLL` macro e.g.
 ```
-MAMAExpBridgeDLL            #<-- Add decorator here for all functions to be loaded from the shared object.  
-mama_status
-qpidmsgPayload_createImpl      (mamaPayloadBridge* result, char* identifier);
+MAMAExpDLL                  #<-- Add decorator here for all functions to be loaded from the shared object.
+extern void
+qpidBridge_createImpl (mamaBridge* result);
 ```
 
-### Payload Bridges
-#### bridge initialization (payload.c)
+### Payload Bridge
+#### Legacy bridge initialisation
 Similarly to the middleware bridge, [`qpidmsgPayload_createImpl`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/payload/qpidmsg/payload.c#L506) was responsible for allocating the payload bridge:
 ```
     mamaPayloadBridgeImpl* impl = NULL;
@@ -113,6 +152,7 @@ It also was responsible for setting the identifying character used for the paylo
 ```
     *result     = (mamaPayloadBridge)impl;
 ```
+#### Dynamic Loading bridge initialisation
 Now, to port this functionality to our new dynamic loading mechanism, we add a [`qpidmsgPayload_init`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/payload/qpidmsg/payload.c#L532) function:
 ```
 mama_status
