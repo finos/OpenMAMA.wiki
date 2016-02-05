@@ -102,16 +102,50 @@ applications, as well as additional optional parameters which tune certain aspec
 Parameters either apply to individual transports, and are thus referred to as transport parameters, or 
 apply to the bridge as a whole, and thus called bridge parameters. These parameters are described below:
 
-|Parameter                                      |Requirement                                   |Content Type            |Description|
-|-----------------------------------------------|----------------------------------------------|------------------------|-----------|
-|`mama.qpid.transport.<tport_name>.outgoing_url`|Required for subscribers - not for publishers.|A valid AMQP URL        |This is where to send subscription requests to.|
-|`mama.qpid.transport.<tport_name>.incoming_url`|Required                                      |A valid AMQP URL        |This is the URL on which you are to listen. For publishers, this is where it expects incoming subscriptions to be made to. For subscribers, this is where to listen for point to point responses. This usually consists of a tilda (~) followed by a host / IP to indicate that this is a point to point listener.|
-|`mama.qpid.transport.<tport_name>.reply_url`   |Required                                      |A valid AMQP URL        |This is how other nodes on the network can resolve your incoming_url and is usually the equivalent to incoming_url without the tilda character.|
-|`mama.qpid.transport.msg_pool_size`            |Optional                                      |A positive integer value|The MAMA qpid bridge allocates a message pool in which to store messages which are waiting to be processed (i.e. while enqueued). This is the size, in messages, of that initial pool.|
-|`mama.qpid.transport.msg_pool_inc_size`        |Optional                                      |A positive integer value|The MAMA qpid bridge allocates a message pool in which to store messages which are waiting to be processed (i.e. while enqueued). This is the size in messages by which the pool will increase by each time that the number of nodes in use exceeds the current pool size.|
-|`mama.qpid.transport.msg_pool_inc_size`        |Optional                                      |A positive integer value|The MAMA qpid bridge allocates a message pool in which to store messages which are waiting to be processed (i.e. while enqueued). This is the size in messages by which the pool will increase by each time that the number of nodes in use exceeds the current pool size.|
-|`mama.qpid.transport.recv_block_size`          |Optional                                      |A positive integer value|The MAMA bridge will call pn_messenger_recv which expects a parameter indicating the number of messages which will be received at a time. Lowering this value will decrease latency as it will not wait for the recv block to fill before processing the messages.|
-
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Requirement</th>
+    <th>Content Type</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td><pre>mama.pid.transport.[TPORT_NAME].outgoing_url</pre></td>
+    <td>Required for subscribers - not for publishers.</td>
+    <td>A valid AMQP URL</td>
+    <td>This is where to send subscription requests to.</td>
+  </tr>
+  <tr>
+    <td><pre>mama.pid.transport.[TPORT_NAME].incoming_url</pre></td>
+    <td>Required</td>
+    <td>A valid AMQP URL</td>
+    <td>This is the URL on which you are to listen. For publishers, this is where it expects incoming subscriptions to be made to. For subscribers, this is where to listen for point to point responses. This usually consists of a tilda (~) followed by a host / IP to indicate that this is a point to point listener.</td>
+  </tr>
+  <tr>
+    <td><pre>mama.pid.transport.[TPORT_NAME].reply_url</pre></td>
+    <td>Required</td>
+    <td>A valid AMQP URL</td>
+    <td>This is how other nodes on the network can resolve your incoming_url and is usually the equivalent to incoming_url without the tilda character.</td>
+  </tr>
+  <tr>
+    <td><pre>mama.qpid.transport.msg_pool_size</pre></td>
+    <td>Optional</td>
+    <td>A positive integer value</td>
+    <td>The MAMA qpid bridge allocates a message pool in which to store messages which are waiting to be processed (i.e. while enqueued). This is the size, in messages, of that initial pool.</td>
+  </tr>
+  <tr>
+    <td><pre>mama.qpid.transport.msg_pool_inc_size</pre></td>
+    <td>Optional</td>
+    <td>A positive integer value</td>
+    <td>The MAMA qpid bridge allocates a message pool in which to store messages which are waiting to be processed (i.e. while enqueued). This is the size in messages by which the pool will increase by each time that the number of nodes in use exceeds the current pool size.</td>
+  </tr>
+  <tr>
+    <td><pre>mama.qpid.transport.recv_block_size</pre></td>
+    <td>Optional</td>
+    <td>A positive integer value</td>
+    <td>A positive integer value|The MAMA bridge will call pn_messenger_recv which expects a parameter indicating the number of messages which will be received at a time. Lowering this value will decrease latency as it will not wait for the recv block to fill before processing the messages.</td>
+  </tr>
+</table>
 
 ## Example configuration for mama.properties 
 ```
@@ -176,4 +210,3 @@ implementation - logically related functionality is grouped into source files,
 which are named based on the component they support. For example, the payload 
 is built of field, iterator and payload sub files, while the bridge itself 
 contains, among others, transport, queue and publisher implementation files.
-
