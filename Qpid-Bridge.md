@@ -7,14 +7,14 @@ been built by the Qpid team to provide applications full featured support for th
 The first stage to running OpenMAMA with Qpid is to install the Proton on your system. 
 Full instructions on building OpenMAMA with the qpid bridges can be found [[here|Building-on-Linux]].
 
-* [[Building The Bridge Libraries|]]
-* [[Running|]]
- * [[Direct Pub/Sub|]]
- * [[Using the Qpid Broker|]]
- * [[Market Data Publishing|]]
-* [[Configuration|]]
- * [[Example configuration for mama.properties|]]
-* [[Code for the Qpid Bridge|]]
+* [[Building The Bridge Libraries|Qpid-Bridge#building-the-bridge-libraries]]
+* [[Running|Qpid-Bridge#running]]
+ * [[Direct Pub/Sub|Qpid-Bridge#direct-pubsub]]
+ * [[Using the Qpid Broker|Qpid-Bridge#using-the-qpid-broker]]
+ * [[Market Data Publishing|Qpid-Bridge#market-data-publishing]]
+* [[Configuration|Qpid-Bridge#configuration]]
+ * [[Example configuration for mama.properties|Qpid-Bridge#example-configuration-for-mamaproperties]]
+* [[Code for the Qpid Bridge|Qpid-Bridge#code-for-the-qpid-bridge]]
 
 
 
