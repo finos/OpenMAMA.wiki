@@ -110,19 +110,19 @@ apply to the bridge as a whole, and thus called bridge parameters. These paramet
     <th>Description</th>
   </tr>
   <tr>
-    <td><pre>mama.pid.transport.[TPORT_NAME].outgoing_url</pre></td>
+    <td><pre>mama.qpid.transport.[TPORT_NAME].outgoing_url</pre></td>
     <td>Required for subscribers - not for publishers.</td>
     <td>A valid AMQP URL</td>
     <td>This is where to send subscription requests to.</td>
   </tr>
   <tr>
-    <td><pre>mama.pid.transport.[TPORT_NAME].incoming_url</pre></td>
+    <td><pre>mama.qpid.transport.[TPORT_NAME].incoming_url</pre></td>
     <td>Required</td>
     <td>A valid AMQP URL</td>
     <td>This is the URL on which you are to listen. For publishers, this is where it expects incoming subscriptions to be made to. For subscribers, this is where to listen for point to point responses. This usually consists of a tilda (~) followed by a host / IP to indicate that this is a point to point listener.</td>
   </tr>
   <tr>
-    <td><pre>mama.pid.transport.[TPORT_NAME].reply_url</pre></td>
+    <td><pre>mama.qpid.transport.[TPORT_NAME].reply_url</pre></td>
     <td>Required</td>
     <td>A valid AMQP URL</td>
     <td>This is how other nodes on the network can resolve your incoming_url and is usually the equivalent to incoming_url without the tilda character.</td>
