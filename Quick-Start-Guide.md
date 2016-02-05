@@ -175,34 +175,9 @@ A typical OpenMAMA environment will consist of at least two processes, the first
 * <code>$WOMBAT_PATH</code> - The WOMBAT_PATH variable is then set to point to the examples directory. This is where OpenMAMA will look to find it's configuration file, mama.properties. There are other ways to pass in configuration, but this is the standard approach used by OpenMAMA, and the example applications. 
 
 #### mama.properties
-If you look within the **examples/mama.properties** file, you'll see it contains a number of lines of configuration. These are the basic options which should be enough to get up and running with most of our bridges. As you get more familiar with OpenMAMA however, you'll likely wish to change and develop these parameters. For now the following are what we're after. 
+If you look within the **examples/mama.properties** file, you'll see it contains a number of lines of configuration. These are the basic options which should be enough to get up and running with most of our bridges. As you get more familiar with OpenMAMA however, you'll likely wish to change and develop these parameters. 
 
-```
- ################################################################################ 
- # Example MAMA properties for QPID messaging middleware                          
- ################################################################################ 
-                                                                                   
- # Source which you are going to consume from                                     
- mama.qpid.transport.pub.outgoing_url=amqp://127.0.0.1:6666                       
- # Where qpid is going to listen to for data to be pushed to                      
- mama.qpid.transport.pub.incoming_url=amqp://~127.0.0.1:7777                      
- # Where qpid publisher is to send data to once subscription is created           
- mama.qpid.transport.pub.reply_url=amqp://127.0.0.1:7777                          
-                                                                                   
- # Source which you are going to consume from                                     
- mama.qpid.transport.sub.outgoing_url=amqp://127.0.0.1:7777                       
- # Where qpid is going to listen to for data to be pushed to                      
- mama.qpid.transport.sub.incoming_url=amqp://~127.0.0.1:6666                      
- # Where qpid publisher is to send data to once subscription is created           
- mama.qpid.transport.sub.reply_url=amqp://127.0.0.1:6666                          
-                                                                                   
- # The size of the initial qpid message pool of reusable messages                 
- mama.qpid.transport.msg_pool_size=128                                            
- # When the message pool is depleted, increment its size in messages by this      
- mama.qpid.transport.msg_pool_inc_size=128                                        
- # This is the receive block side when passed to pn_messenger_recv                
- mama.qpid.transport.recv_block_size=10         
-```
+An example [[mama.properties|Qpid-Bridge#example-configuration-for-mamaproperties]] configuration for Qpid can be found on the [[Qpid Bridge]] page.
 
 #### Publishers
 
