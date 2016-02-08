@@ -1,4 +1,4 @@
-_NOTE: Bridge loading functionality was changed as of OpenMAMA version 2.4.0 onwards. These changes must be implemented for middleware and payload bridges to remain compatible with OpenMAMA going forward._
+_NOTE: Bridge loading functionality was changed as of OpenMAMA version 2.4.0 and Publisher Events have been added. The following changes must be implemented for middleware and payload bridges to remain compatible with OpenMAMA going forward._
 
 * [[Migration Summary Example|Dynamic-Bridge-Loading#migration-summary-example]]
  * [[Middleware Bridge|Dynamic-Bridge-Loading#middleware-bridge]]
@@ -11,11 +11,15 @@ _NOTE: Bridge loading functionality was changed as of OpenMAMA version 2.4.0 onw
    * [[Middleware Bridge|Dynamic-Bridge-Loading#middleware-bridge-1]]
     * [[Payload Bridge|Dynamic-Bridge-Loading#payload-bridge-1]]
 
-Previously, it was the responsibility of the bridge developer to handle the allocation and clean-up of loaded bridges.
-This has been deprecated in favour of dynamic bridge loading. This means that the new procedure for bridge loading is as follows:
+# Summary of Changes
+Previously, it was the responsibility of the bridge developer to handle the allocation and clean-up of loaded
+bridges. This has been deprecated in favour of dynamic bridge loading which provides a more flexible mechanism
+going forward. This release will also include Publisher Events which requires further bridge changes. All the
+mandatory changes for this release are listed here.
 
 # Migration Summary Example
 ## Middleware Bridge
+To remain compatible with OpenMAMA, each third party bridge needs to:
 * Add a new function `_init` which carries out all initialization previously done in _create **except allocating the bridge**.
 ```
 mama_status qpidBridge_init (void)
@@ -31,9 +35,32 @@ mama_status qpidBridge_init (void)
 * Ensure all bridge functions are defined with `MAMAExpBridgeDLL` macro:
 ```
 MAMAExpDLL                  #<-- Add decorator here for all functions to be loaded from the shared object.
-extern void
-qpidBridge_createImpl (mamaBridge* result);
+extern mama_status
+qpidBridge_open (mamaBridge bridgeImpl);
 ``` 
+* Remove the implementation for <bridgename>BridgeMamaPublisher_create - it has been deprecated in this release
+* Modify the <bridgename>BridgeMamaPublisher_createByIndex method in your implementation to match the new prototype:
+```
+MAMAExpDLL
+extern mama_status
+qpidBridgeMamaPublisher_createByIndex (
+                               publisherBridge*  result,
+                               mamaTransport     tport,
+                               int               tportIndex,
+                               const char*       topic,
+                               const char*       source,
+                               const char*       root,
+                               // <--- There was a native queue argument here - now removed
+                               mamaPublisher     parent);
+```
+* (Optional) Add a new implementation for the new publisher event callbacks
+```
+typedef mama_status
+<bridgename>BridgeMamaPublisher_setUserCallbacks (publisherBridge         publisher,
+                                                  mamaQueue               queue,
+                                                  mamaPublisherCallbacks* cb,
+                                                  void*                   closure);
+```
 
 ## Payload Bridge
 * Add a `_init` function which carries out anything previously done in `_create` **except for allocating the bridge**.
