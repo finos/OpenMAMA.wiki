@@ -45,7 +45,7 @@ Both libmamaqpidimpl.so and libmamaqpidmsgimpl.so are required in order to use Q
 
 # Running
 ## Direct Pub/Sub
-Note the mama.properties in the latest Qpid Proton code contains default "pub" and "sub" 
+Note the mama.properties in the latest OpenMAMA release contains default "pub" and "sub" 
 transports that should work out of the box assuming:
 
 * You have an interface on the target machine up and running
@@ -85,7 +85,13 @@ mamasubscriberc: Recieved msg.
 ```
 
 ## Using the Qpid Broker
-<Coming soon!>
+Note the mama.properties in the latest OpenMAMA release contains a default "broker" 
+transports that should work out of the box assuming:
+
+* Broker is running on loopback interface
+* Broker is running in a mode which allows no authentication and the topic pattern `MAMA.*`. For example with the C++ qpid proton daemon, the command would be: `qpidd --auth no --topic-patterns MAMA.*`
+
+After that, you can run clients and publishers exactly as you would for direct Pub/Sub, except now on both sides, you run with `-tport broker`.
 
 ## Market Data Publishing
 Note that if you have a market data publisher, it will also support the publishing of 
