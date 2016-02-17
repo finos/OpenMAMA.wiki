@@ -58,7 +58,6 @@ qpidBridgeMamaPublisher_createByIndex (
                                mamaPublisher     parent);
 ```
 * Ensure that the bridge's `Bridge_close()` method **does not free up the bridge implementation itself**
-```
 * (Optional) Add a new implementation for the new publisher event callbacks
 ```
 typedef mama_status
