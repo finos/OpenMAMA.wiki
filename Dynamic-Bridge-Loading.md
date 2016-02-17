@@ -17,17 +17,21 @@ bridges. This has been deprecated in favour of dynamic bridge loading which prov
 going forward. This release will also include Publisher Events which requires further bridge changes. All the
 mandatory changes for this release are listed here.
 
+Note that in additional to the rules listed below, you should also make a conscious effort to remove all dependencies on the mamaPayloadType data type and *avoid any direct access to the bridge payload object*.
+
 # Migration Summary Example
 ## Middleware Bridge
 To remain compatible with OpenMAMA, each third party bridge needs to:
 * Add a new function `_init` which carries out all initialization previously done in _create **except allocating the bridge**.
+* Inside the init function, share with the runtime MAMA instance the version of MAMA which the bridge was compiled against using the new MAMA_SET_BRIDGE_COMPILE_TIME_VERSION macro.
 ```
-mama_status qpidBridge_init (void)
+mama_status qpidBridge_init (mamaBridge bridgeImpl)
 {
     mama_status status = MAMA_STATUS_OK;
-    /* The Qpid bridge actually doesn't need to begin any initialisation at this
-     * stage, thus can ignore this function.
-     */
+
+    MAMA_SET_BRIDGE_COMPILE_TIME_VERSION("qpid");
+
+    /* Do whatever other initialization is required */
 
     return status;
 }
@@ -38,8 +42,8 @@ MAMAExpDLL                  #<-- Add decorator here for all functions to be load
 extern mama_status
 qpidBridge_open (mamaBridge bridgeImpl);
 ``` 
-* Remove the implementation for <bridgename>BridgeMamaPublisher_create - it has been deprecated in this release
-* Modify the <bridgename>BridgeMamaPublisher_createByIndex method in your implementation to match the new prototype:
+* Remove the implementation for `BridgeMamaPublisher_create` - it has been deprecated in this release
+* Modify the `BridgeMamaPublisher_createByIndex` method in your implementation to match the new prototype:
 ```
 MAMAExpDLL
 extern mama_status
@@ -53,6 +57,8 @@ qpidBridgeMamaPublisher_createByIndex (
                                // <--- There was a native queue argument here - now removed
                                mamaPublisher     parent);
 ```
+* Ensure that the bridge's `Bridge_close()` method **does not free up the bridge implementation itself**
+```
 * (Optional) Add a new implementation for the new publisher event callbacks
 ```
 typedef mama_status
@@ -64,11 +70,15 @@ typedef mama_status
 
 ## Payload Bridge
 * Add a `_init` function which carries out anything previously done in `_create` **except for allocating the bridge**.
+* Inside the init function, share with the runtime MAMA instance the version of MAMA which the bridge was compiled against using the new `MAMA_SET_BRIDGE_COMPILE_TIME_VERSION` macro.
 ```
 mama_status
-qpidmsgPayload_init (char* identifier)
+qpidmsgPayload_init (mamaPayloadBridge bridge, char* identifier)
 {
     *identifier = (char)MAMA_PAYLOAD_QPID;
+
+    /* Will set the bridge's compile time MAMA version */
+    MAMA_SET_BRIDGE_COMPILE_TIME_VERSION("qpidmsg");
 
     return MAMA_STATUS_OK;
 }
@@ -78,21 +88,20 @@ qpidmsgPayload_init (char* identifier)
 ```
 MAMAExpBridgeDLL            #<-- Add decorator here for all functions to be loaded from the shared object.  
 mama_status
-qpidmsgPayload_createImpl      (mamaPayloadBridge* result, char* identifier);
-``` 
-
+qpidmsgPayload_create      (mamaPayloadBridge* result, char* identifier);
+```
 
 # Code Walkthrough
 ## MAMA level behaviour
 ### Middleware
 - `mama_loadBridge()` will search for a shared object named `mama[MIDDLEWARE_NAME]impl.so` on the path and load it.
-- At this time, the shared object will be searched for a function definition named `[MIDDLEWARE_NAME]_init()`. If this is not found loading will fail!
+- At this time, the shared object will be searched for a function definition named `[MIDDLEWARE_NAME]_init()`. If this is not found loading will fail.
 - If the _init function is found, **OpenMAMA will allocate a allocate a middleware bridge struct** and place it in the global searchable table
   `gImpl.middlewares` (as well as append it onto a convenience list `gImpl.middlewares.byIndex`). Note that in reality the bridge struct is wrapped in 
    a `mamaMiddlewareLib` struct. This is so that additional information (such as the default payload to use) can be associated with a loaded middleware
    bridge.
 - Once the bridge has been successfully loaded, mama will query it for the default payload id to associate it with (stored internally in the entitlementLib object).
-  This will be done by a call to `bridgeGetDefaultPayloadId` which should be implemented by the bridge. 
+  This will be done by a call to `BridgeGetDefaultPayloadId` which should be implemented by the bridge. 
 - Finally, [`mamaInternal_registerMiddlewareFunctions`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/registerfunctions.c#L31) will be called 
   to register function pointers used by mama to map to bridge implementation functions in the shared object. This function definition  is a good reference for 
   which functions must be implemented in a middleware bridge and which are optional.
@@ -135,27 +144,52 @@ It was responsible for allocating the memory for the bridge implementation:
 }
 ```
 #### Dynamic Loading bridge initialisation
-Now, simply by adding a [`qpidBridge_init`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/bridge/qpid/bridge.c#L92) method, we change the qpid bridge to be managed by OpenMAMA:
+Now, simply by adding a [`qpidBridge_init`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/bridge/qpid/bridge.c#L92) method, we change the qpid bridge to be managed by OpenMAMA (note the code below also contains some information on how to version handshake with the runtime MAMA version):
 ```
-mama_status qpidBridge_init (void)
+mama_status qpidBridge_init (mamaBridge bridgeImpl)
 {
-    mama_status status = MAMA_STATUS_OK;
-    /* The Qpid bridge actually doesn't need to begin any initialisation at this
-     * stage, thus can ignore this function.
-     */
+    mama_status status         = MAMA_STATUS_OK;
+    const char* runtimeVersion = NULL;
+
+    /* Reusable buffer to populate with property values */
+    char propString[MAX_INTERNAL_PROP_LEN];
+    versionInfo rtVer;
+
+    /* Will set the bridge's compile time MAMA version */
+    MAMA_SET_BRIDGE_COMPILE_TIME_VERSION(QPID_BRIDGE_NAME);
+
+    /* Ensure that the qpid bridge is defined as not deferring entitlements */
+    status = mamaBridgeImpl_setReadOnlyProperty (bridgeImpl,
+                                                 MAMA_PROP_BARE_ENT_DEFERRED,
+                                                 "false");
+
+    /* Get the runtime version of MAMA and parse into version struct */
+    runtimeVersion = mamaInternal_getMetaProperty (MAMA_PROP_MAMA_RUNTIME_VER);
+    strToVersionInfo (runtimeVersion, &rtVer);
+
+    /* NB checks are runtime only - assume build system will prevent accidental
+     * compilation against incompatible versions. This is a demonstration to
+     * show how you could do runtime version checking. */
+    if (1 == rtVer.mMajor)
+    {
+        mama_log (MAMA_LOG_LEVEL_SEVERE, "qpidBridge_init(): "
+                  "This version of the bridge (%s) cannot be used with MAMA %s.",
+                  QPID_BRIDGE_VERSION,
+                  runtimeVersion);
+        return MAMA_STATUS_NOT_IMPLEMENTED;
+    }
 
     return status;
 }
 ```
-Obviously, depending on how the bridge works internally there may be more needing done in the `_init` method, but in the case of qpid nothing is actually 
-required as it doesn't store any state within the bridge object. Basically, anything that was carried out in the `_create` method **with the exception of allocating the bridge object**
-should be moved into  `_init` as **`_create` will no longer be called**.
+In practical terms, anything that was formerly carried out in the `_create` method **with the exception of allocating the bridge object**
+should be moved into  `_init` as **`_create` will no longer be called**. There is also a mandatory macro in there as well to ensure that the bridge reports its compile time version to MAMA, so that MAMA can choose to discard incompatible bridges (i.e. where MAJOR.MINOR versions do not match).
 #### Function exports
 For compatibility with windows, all functions being mapped in the bridge need to be properly exported. This is done through the use of the `MAMAExpBridgeDLL` macro e.g.
 ```
-MAMAExpDLL                  #<-- Add decorator here for all functions to be loaded from the shared object.
-extern void
-qpidBridge_createImpl (mamaBridge* result);
+MAMAExpDLL /* NB: MAMAExpDLL now required for all exported bridge functions */
+extern mama_status
+qpidBridge_init (mamaBridge bridgeImpl);
 ```
 
 ### Payload Bridge
@@ -183,18 +217,21 @@ It also was responsible for setting the identifying character used for the paylo
 Now, to port this functionality to our new dynamic loading mechanism, we add a [`qpidmsgPayload_init`](https://github.com/OpenMAMA/OpenMAMA/blob/next/mama/c_cpp/src/c/payload/qpidmsg/payload.c#L532) function:
 ```
 mama_status
-qpidmsgPayload_init (char* identifier)
+qpidmsgPayload_init (mamaPayloadBridge bridge, char* identifier)
 {
     *identifier = (char)MAMA_PAYLOAD_QPID;
+
+    /* Will set the bridge's compile time MAMA version */
+    MAMA_SET_BRIDGE_COMPILE_TIME_VERSION("qpidmsg");
 
     return MAMA_STATUS_OK;
 }
 ```
-Again, the only functionality actually needing porting was setting the identifying character, as **OpenMAMA will carry out the bridge allocation**.
+Again, the main functionality to implement here is the population of the identifying char, as **OpenMAMA will carry out the bridge allocation and population**. As with the middleware bridge, there is also a mandatory macro in there as well to ensure that the payload bridge reports its compile time version to MAMA, so that MAMA can choose to discard incompatible bridges (i.e. where MAJOR.MINOR versions do not match).
 #### Function exports
 Similarly to the middleware bridges, any function being loaded from the shared objects should use the `MAMAExpBridgeDLL` macro to ensure proper loading across all platforms e.g.
 ```
 MAMAExpBridgeDLL            #<-- Add decorator here for all functions to be loaded from the shared object.
 mama_status
-qpidmsgPayload_createImpl      (mamaPayloadBridge* result, char* identifier);
+qpidmsgPayload_init (mamaPayloadBridge bridge, char* identifier);
 ```
