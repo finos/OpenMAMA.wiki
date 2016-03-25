@@ -87,16 +87,32 @@ The first stage is to gain community and maintainer sign-off. Therefore, and ema
 ## Release Process 
 The first step following acceptance is to merge the release branch into the next and master branches, and tag the merge as the release:
 
+### Updating master branch
+
+In a fresh clone to avoid any strange state, checkout the master branch, merge in the release branch and fix any merge issues. Also ensure that the release versions are correct, then you can go ahead and push it up to master.
 ```
 git checkout master
-git merge OpenMAMA-<RELEASE-NUMBER>
+git merge origin/OpenMAMA-<RELEASE-NUMBER>
+git push origin master
+```
+Now, don't add the tag yet - wait until CI completes in case any hot fixes are required. Once CI completes successfully and any required hotfixes have been added, then we need to generate the various release artifacts, following the process above.
+
+Once release artifacts have been confirmed as sane with these changes, it's time to cut the release.
+
+```
 git tag OpenMAMA-<RELEASE-NUMBER>-release
 git push origin OpenMAMA-<RELEASE-NUMBER>-release
-git checkout next
-git merge OpenMAMA-<RELEASE-NUMBER>
 ```
 
-From then, we need to generate the various release artifacts, following the process above.
+## Updating the next branch
+
+Now we want to update the next branch to ensure that all the merge conflicts that have been corrected can safely merge with next too.
+
+```
+git checkout next
+git merge OpenMAMA-<RELEASE-NUMBER>
+git push origin next
+```
 
 Once the artifacts have been created and uploaded to the OpenMAMA website, the site itself should be updated:
 
