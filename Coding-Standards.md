@@ -362,7 +362,7 @@ if (mamaMsg_expensiveCheck (msg) || NULL == msg)
 if (NULL == msg || mamaMsg_expensiveCheck (msg))
 ```
 
-== Variable Initialization ==
+# Variable Initialization
 
 Initialize all variables before they're used. It's important, so do it. And if you don't believe us, listen to Scott Meyers, who has it as item 4 in his Effective C++ book.
 
