@@ -108,6 +108,7 @@ mamaMsgImpl_sortFields (mamaMsg msg);
 ```
 
 ### C++
+* All variables should use `CamelCase` capitalisation **except** class members which should start with a lower case 'm' e.g. `mSenderId`.
 * All OpenMAMA C++ code lives within the <code>Wombat</code> namespace.
 * C++ class names should follow their C module counterparts, with the following convention: <code>Mama<module></code>
 * Public API methods should be named to correspond with their underlying C counterparts, removing the <code>mama<Module>_</code> prefix.
