@@ -34,7 +34,7 @@ $ nmake /F Makefile.nmake libevent_core.lib
 
 This will build the core Libevent library which is used in the later bridge build.
 
-At this point there is an additional step which is required in order to work around a bug in the libevent libraries. Once the nmake command has completed, navigate to the ''include'' directory. Open the file ''event.h'', and add #include <winsock2.h> along with the other includes (yes - after compilation... don't ask). When complete, save the file and exit.
+At this point there is an additional step which is required in order to work around a bug in the libevent libraries. Once the nmake command has completed, navigate to the ''include'' directory. Open the file `event.h`, and add `#include <winsock2.h>` along with the other includes (yes - after compilation... don't ask). When complete, save the file and exit.
 
 ## Middlewares
 ### Qpid Proton
