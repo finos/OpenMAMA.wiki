@@ -18,7 +18,18 @@ git checkout -b OpenMAMA-<RELEASE-NUMBER>
 git push -u origin OpenMAMA-<RELEASE-NUMBER>
 ```
 
-Once the release branch has been made, the README, mama/VERSION.scons and mamda/VERSION.scons files should all be updated to indicate the new release version. The release branch should then be tagged as the first release candidate - RC1:
+Once the release branch has been made, the following files should all be updated to indicate the new release version:
+
+* mama/VERSION.scons
+* mama/c_cpp/configure.ac
+* mama/c_cpp/src/c/generateMamaSourceFiles.bat
+* mama/jni/build.xml
+* mamda/VERSION.scons
+* mamda/c_cpp/configure.ac
+* mamda/c_cpp/src/cpp/generateMamdaVersion.bat
+* mamda/java/build.xml
+
+The release branch should then be tagged as the first release candidate - RC1:
 ```
 git checkout OpenMAMA-<RELEASE-NUMBER>
 git tag OpenMAMA-<RELEASE-NUMBER>-rc1
