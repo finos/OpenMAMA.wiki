@@ -41,7 +41,7 @@ Once the tagging is complete, the standard release artifacts should be prepared 
 
 **Note:** We're aiming to move much of this process to the CI environment following the next release, which will remove much of the manual process for preparing a release.
 
-## Linux RPM 
+## Linux RPM
 
 The Linux RPM's can be built using a standard RPM build script and SPEC file, which reside in the OpenMAMA git repository under the 'release_scripts' directory.
 ```
@@ -50,21 +50,18 @@ $ ./openmama-rpm.sh -v <RELEASE-NUMBER>
 
 This command creates a full build environment, clones the OpenMAMA repo, checks out the appropriate branch, then proceeds with the rpmbuild. Once this has been completed, it uses the mock command to generate new RPM's for various platforms, within a CHROOT (which ensures the subsequent RPM's are cleanly generated without any missing dependencies).
 
-Once this is complete, the x86, x86_64 and source RPM's, along with a source tarball and x86_64 binary tarball, should all be available within the distribution folder.
+Once this is complete, all binary and source RPM's, along with a source tarball and x86_64 binary tarball, should all be available within the distribution folder.
 
 ## Windows Dynamic Build
 
-The OpenMAMA dynamic build can be generated on a Windows platform by calling the standard build batch file (which will again be added to the OpenMAMA git repository once the migration to CI has been completed). Note this assumes you are building within a pre-prepared environment where the core OpenMAMA dependencies have already been addressed. You may wish to alter the variables set at the top of the script if you install locations differ from the defaults.
+The OpenMAMA dynamic build can now be generated on a Windows platform by calling the standard scons script.
 
 ```
-$ openmama-build.bat
+scons with_testtools=y middleware=qpid buildtype=dynamic product=mamdajni prefix=\path\to\pwd\openmama_install_<VERSION>_WIN32-dynamic target_arch=x86
+scons with_testtools=y middleware=qpid buildtype=dynamic product=mamdajni prefix=\path\to\pwd\openmama_install_<VERSION>_WIN64-dynamic target_arch=x86_64
 ```
 
-This command creates a new build folder, clones the OpenMAMA repo, checks out the appropriate branch, then proceeds with calling scons for both dynamic and dynamic-debug build types. The resultant build can then be packaged up for a release. 
-
-**Note:** The present build process produces only WIN32 builds (using target_arch=x86) due to lack of testing of Qpid Proton 0.7. This is likely to change in the near future, and the script should be enhanced to generate both x86 and x86_64 builds.
-
-**Note:** At present the build process doesn't automatically Zip the generated folders, though again this should be enhanced during the CI migration.
+Then copy `qpid-proton.dll` to bin directory and zip up the results.
 
 # Test Period
 
