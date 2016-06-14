@@ -11,10 +11,8 @@ The current version of the quick start guide can be found [[here|Quick Start Gui
 ## Continuous Integration Environment
 The latest version of the continuous integration environment can be found at http://ci.openmama.org.
 
-You can find details of what the roadmap originally was over at [[Continuous Integration Roadmap]], though it should be noted that this is now subject to review.
-
 ## Middleware Bridge Documentation
-Our bridge development documentation is continuously evolving, and should be used in conjunction with the QPid reference bridge to provide a basic overview of the functionality required for the implementation of an OpenMAMA middleware bridge. 
+Our bridge development documentation is continuously evolving, and should be used in conjunction with the Qpid reference bridge to provide a basic overview of the functionality required for the implementation of an OpenMAMA middleware bridge. 
 [[Bridge Documentation]]
 
 # Reference Material
