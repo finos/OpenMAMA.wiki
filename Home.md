@@ -17,7 +17,7 @@ Our bridge development documentation is continuously evolving, and should be use
 
 # Reference Material
 * [[FAQ|Frequently Asked Questions]]
-* [[ Bridge Developer FAQ ]]
+* [[Bridge Developer FAQ]]
 * [[Qpid Bridge]]
 * [[Testing OpenMAMA]]
 * [[Bridge Documentation]]
@@ -29,6 +29,5 @@ Our bridge development documentation is continuously evolving, and should be use
 * [[Submission Process]]
 * [[Release process]]
 * [[Bridge Incorporation Guidelines]]
-* [[Reference Bridge]]
 * [[Feature branch process]]
 * [[Continuous Integration]]
