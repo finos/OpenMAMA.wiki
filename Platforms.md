@@ -25,3 +25,4 @@ Furthermore, the following Visual Studio Versions are supported:
 - Microsoft Visual Studio 2010 (VC10)
 - Microsoft Visual Studio 2012 (VC11)
 - Microsoft Visual Studio 2013 (VC12)
+- Microsoft Visual Studio 2015 (VC14)
