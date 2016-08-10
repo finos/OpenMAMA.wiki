@@ -18,7 +18,7 @@ git checkout -b OpenMAMA-<RELEASE-NUMBER>
 git push -u origin OpenMAMA-<RELEASE-NUMBER>
 ```
 
-Once the release branch has been made, the following files should all be updated to indicate the new release version:
+Once the release branch has been made, the following files should all be checked to indicate the new release version:
 
 * mama/VERSION.scons
 * mama/c_cpp/configure.ac
@@ -57,11 +57,11 @@ Once this is complete, all binary and source RPM's, along with a source tarball 
 The OpenMAMA dynamic build can now be generated on a Windows platform by calling the standard scons script.
 
 ```
-scons with_testtools=y middleware=qpid buildtype=dynamic product=mamdajni prefix=\path\to\pwd\openmama_install_<VERSION>_WIN32-dynamic target_arch=x86
-scons with_testtools=y middleware=qpid buildtype=dynamic product=mamdajni prefix=\path\to\pwd\openmama_install_<VERSION>_WIN64-dynamic target_arch=x86_64
+scons with_testtools=y middleware=qpid product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86
+scons with_testtools=y middleware=qpid product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86_64
 ```
 
-Then copy `qpid-proton.dll` to bin directory and zip up the results.
+Then zip up the results.
 
 # Test Period
 
