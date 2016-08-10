@@ -45,7 +45,7 @@ Once the tagging is complete, the standard release artifacts should be prepared 
 
 The Linux RPM's can be built using a standard RPM build script and SPEC file, which reside in the OpenMAMA git repository under the 'release_scripts' directory.
 ```
-$ ./openmama-rpm.sh -v <RELEASE-NUMBER>
+$ ./openmama-rpm.sh -v <RELEASE-NUMBER><-rcX if rc build>
 ```
 
 This command creates a full build environment, clones the OpenMAMA repo, checks out the appropriate branch, then proceeds with the rpmbuild. Once this has been completed, it uses the mock command to generate new RPM's for various platforms, within a CHROOT (which ensures the subsequent RPM's are cleanly generated without any missing dependencies).
@@ -57,8 +57,8 @@ Once this is complete, all binary and source RPM's, along with a source tarball 
 The OpenMAMA dynamic build can now be generated on a Windows platform by calling the standard scons script.
 
 ```
-scons with_testtools=y middleware=qpid product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86
-scons with_testtools=y middleware=qpid product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86_64
+scons with_testtools=y product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86
+scons with_testtools=y product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86_64
 ```
 
 Then zip up the results.
