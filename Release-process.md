@@ -1,4 +1,4 @@
-The following document describes the release process OpenMAMA has adopted for point (2.3.x) and minor version releases (2.x.0). The contents '''do not''' apply to major releases, which will have their own release plan and schedule. 
+The following document describes the release process OpenMAMA has adopted for point (6.1.x) and minor version releases (6.x.0). The contents '''do not''' apply to major releases, which will have their own release plan and schedule. 
 
 # Deciding on a New Release
 
@@ -57,8 +57,8 @@ Once this is complete, all binary and source RPM's, along with a source tarball 
 The OpenMAMA dynamic build can now be generated on a Windows platform by calling the standard scons script.
 
 ```
-scons with_testtools=y product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86
-scons with_testtools=y product=mamdajni prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86_64
+scons with_testtools=y product=mamdajni buildtype=dynamic prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86
+scons with_testtools=y product=mamdajni buildtype=dynamic prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86_64
 ```
 
 Then zip up the results.
