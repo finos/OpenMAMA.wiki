@@ -57,7 +57,7 @@ Once this is complete, all binary and source RPM's, along with a source tarball 
 The OpenMAMA dynamic build can now be generated on a Windows platform by calling the standard scons script.
 
 ```
-scons with_testtools=y product=mamdajni buildtype=dynamic prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86
+scons with_testtools=y product=mamdajni buildtype=dynamic prefix=#openmama-<VERSION>.win.x86 target_arch=x86
 scons with_testtools=y product=mamdajni buildtype=dynamic prefix=#openmama-<VERSION>.win.x86_64 target_arch=x86_64
 ```
 
