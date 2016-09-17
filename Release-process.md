@@ -118,7 +118,7 @@ Now we want to update the next branch to ensure that all the merge conflicts tha
 
 ```
 git checkout next
-git merge OpenMAMA-<RELEASE-NUMBER>
+git merge origin/master
 git push origin next
 ```
 
