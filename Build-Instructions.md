@@ -135,3 +135,23 @@ To build on Linux, run scons using the product name mamdajni to build C, C++ and
 ```
 $ scons product=mamdajni with_unittest=y
 ```
+
+# Cleaning the Build
+
+Sometimes you will want to rebuild the entire source tree from scratch, or get rid of some of the other build artifacts. In order to do so, you simply pass SCons the '-c' command line argument, and it will perform all the required tasks.
+
+<code>scons -c </code>
+
+Some files may linger at this point, in which case you may want to leverage git to clean up. Be careful using this as **any untracked changes may be lost!**.
+To check which files will be cleaned up with git use:
+
+<code>git clean</code>
+
+And to carry out the deletion:
+
+<code>git clean -f</code>
+
+# Next Steps
+At this stage you should have a complete OpenMAMA build, installed in the location of your choice, including with a version of the Qpid Proton middleware bridge. 
+
+The next step will be to test the environment, before beginning development of your own applications and bridges. You may now want to check out the instructions for running OpenMAMA from the [[Quick Start Guide|Quick Start Guide]].
