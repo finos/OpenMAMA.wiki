@@ -19,26 +19,26 @@ Before you begin, [[check to make sure your chosen platform is officially suppor
 ## Redhat / Fedora based systems
 First install the default compiler toolchain
 ```
-[openmama@omtest ~]$ sudo yum groupinstall 'Development Tools'
+$ sudo yum groupinstall 'Development Tools'
 ```
 Then install epel repository (NB if this does not work, you may be running an older version of centos - see [here](http://fedoraproject.org/wiki/EPEL/FAQ#How_can_I_install_the_packages_from_the_EPEL_software_repository.3F) for alternative instructions).
 ```
-[openmama@fcbox ~]$ sudo yum install epel-release
+$ sudo yum install epel-release
 ```
 Now install the packages and libraries
 ```
-[openmama@fcbox ~]$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk
+$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk
 ```
 
 ## Debian / Ubuntu based systems
 Update repository definitions
 ```
-[openmama@usbox ~]$ sudo apt-get update
+$ sudo apt-get update
 ```
 
 Install the packages required including libraries and toolchains
 ```
-sudo apt-get install build-essential scons git flex uuid-dev libevent-dev cmake openjdk-7-jdk
+$ sudo apt-get install build-essential scons git flex uuid-dev libevent-dev cmake openjdk-7-jdk
 ```
 
 Qpid proton doesn't come via standard package systems so it will need to be compiled (detailed in next section).
