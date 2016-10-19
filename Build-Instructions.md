@@ -2,9 +2,136 @@ OpenMAMA has recently completed a transition from the autotools build system to 
 
 Before you begin, [[check to make sure your chosen platform is officially supported|platforms]]. If not, some hackery may be required.
 
-[[Building on Linux]]
+# Prerequisites (Windows)
 
-[[Building on Windows]]
+* [Git](https://git-scm.com/download/win) is required if you're going to use source control to access proton or OpenMAMA's code rather than tarball releases. This is typically provided by package managers on linux and for windows, an installer is provided. After installation ensure that the path to git binary is included in your system's `PATH` variable.
+* Install [Microsoft Visual Studio](https://www.visualstudio.com) including C++ language feature
+* Install [Gnu Flex](http://gnuwin32.sourceforge.net/packages/flex.htm) from windows installer and add the install location's "bin" directory to your system's `PATH` variable
+* Install [Cmake](https://cmake.org/download) from windows installer and add the install location's "bin" directory to your system's `PATH` variable
+* Install [Python 2.7.x](https://www.python.org/downloads/windows) from windows installer and add the install location's "bin" directory to your system's `PATH` variable. Note you should select "Install just for me" or the scons installation won't be able to find python without hacking the registry on some versions of Windows (see http://stackoverflow.com/questions/3008509/python-version-2-6-required-which-was-not-found-in-the-registry).
+* Install [Scons](http://scons.org/pages/download.html) from windows installer and add the install location's "bin" directory to your system's `PATH` variable
+* Install [Oracle Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) from windows installer and set the environment variable `JAVA_HOME` to point to the JDK's install directory (i.e. not the JRE's). Also add `JAVA_HOME\bin` to the system's `PATH` variable.
+* Install [Apache Ant](http://ant.apache.org/bindownload.cgi) from zip file, place it somewhere sensible, add the install location's `bin` directory to your system's `PATH` variable and set the system variable `ANT_HOME` to the location of the install directory.
+* Install [Nunit 2.6.x](https://github.com/nunit/nunitv2/releases) (not 3.x) from windows installer
 
-[[Building with Visual Studio]]
+# Prerequisites (Linux)
 
+## Redhat / Fedora based systems
+First install the default compiler toolchain
+```
+[openmama@omtest ~]$ sudo yum groupinstall 'Development Tools'
+```
+Then install epel repository (NB if this does not work, you may be running an older version of centos - see [here](http://fedoraproject.org/wiki/EPEL/FAQ#How_can_I_install_the_packages_from_the_EPEL_software_repository.3F) for alternative instructions).
+```
+[openmama@fcbox ~]$ sudo yum install epel-release
+```
+Now install the packages and libraries
+```
+[openmama@fcbox ~]$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk
+```
+
+## Debian / Ubuntu based systems
+Update repository definitions
+```
+[openmama@usbox ~]$ sudo apt-get update
+```
+
+Install the packages required including libraries and toolchains
+```
+sudo apt-get install build-essential scons git flex uuid-dev libevent-dev cmake openjdk-7-jdk
+```
+
+Qpid proton doesn't come via standard package systems so it will need to be compiled (detailed in next section).
+
+# Compiling dependencies from source (Windows)
+
+## Compiling Libevent from source (works for both windows and linux)
+1. Download latest sources of libevent beta (2.1), googletest and qpid proton and extract to somewhere (D:\deps in this example).
+2. Open up an admin command prompt in preparation for the next steps
+3. To build gtest, step inside the googletest source tree and run to following to install to program files:
+```
+D:\deps\googletest-release-1.8.0> mkdir build_32 build_64
+D:\deps\googletest-release-1.8.0> cd build_32
+D:\deps\googletest-release-1.8.0\build_32> cmake -DBUILD_SHARED_LIBS:BOOL=ON -G "Visual Studio 14 2015" ..
+D:\deps\googletest-release-1.8.0\build_32> cmake --build . --config Release --target install
+D:\deps\googletest-release-1.8.0\build_32> cd ..\build_64
+D:\deps\googletest-release-1.8.0\build_64> cmake -DBUILD_SHARED_LIBS:BOOL=ON -G "Visual Studio 14 2015 Win64" ..
+D:\deps\googletest-release-1.8.0\build_64> cmake --build . --config Release --target install
+```
+4. To build libevent, step inside the libevent source tree and run to following to install to program files:
+```
+D:\deps\libevent-release-2.1.6-beta> mkdir build_32 build_64
+D:\deps\libevent-release-2.1.6-beta> cd build_32
+D:\deps\libevent-release-2.1.6-beta\build_32> cmake -DEVENT__DISABLE_OPENSSL:BOOL=ON -G "Visual Studio 14 2015" ..
+D:\deps\libevent-release-2.1.6-beta\build_32> cmake --build . --config Release --target install
+D:\deps\libevent-release-2.1.6-beta\build_32> cd ..\build_64
+D:\deps\libevent-release-2.1.6-beta\build_64> cmake -DEVENT__DISABLE_OPENSSL:BOOL=ON -G "Visual Studio 14 2015 Win64" ..
+D:\deps\libevent-release-2.1.6-beta\build_64> cmake --build . --config Release --target install
+```
+5. To build qpid proton, step inside the qpid proton source tree and run to following to install to program files:
+```
+D:\deps\qpid-proton-0.15.0> mkdir build_32 build_64
+D:\deps\qpid-proton-0.15.0> cd build_32
+D:\deps\qpid-proton-0.15.0\build_32> cmake -DBUILD_TESTING:BOOL=OFF -DBUILD_JAVA:BOOL=OFF -G "Visual Studio 14 2015" ..
+D:\deps\qpid-proton-0.15.0\build_32> cmake --build . --config Debug --target install
+D:\deps\qpid-proton-0.15.0\build_32> cmake --build . --config Release --target install
+D:\deps\qpid-proton-0.15.0\build_32> cd ..\build_64
+D:\deps\qpid-proton-0.15.0\build_64> cmake -DBUILD_TESTING:BOOL=OFF -DBUILD_JAVA:BOOL=OFF -G "Visual Studio 14 2015 Win64" ..
+D:\deps\qpid-proton-0.15.0\build_64> cmake --build . --config Debug --target install
+D:\deps\qpid-proton-0.15.0\build_64> cmake --build . --config Release --target install
+```
+
+# Compiling dependencies from source (Linux)
+
+Libevent is already handled by package managers so the only component you may need to recompile on Linux is Gtest and Qpid Proton (e.g. it's not in default package repositories on Ubuntu). Steps required to compile and install to system location is outlined below:
+```
+$ wget "https://github.com/apache/qpid-proton/archive/0.15.0.zip"
+$ unzip 0.15.0.zip
+$ cd qpid-proton-0.15.0
+$ mkdir build
+$ cd build
+$ cmake -DBUILD_TESTING:BOOL=OFF -DBUILD_JAVA:BOOL=OFF -DCMAKE_INSTALL_PREFIX=/usr ..
+$ make
+$ sudo make install
+```
+Steps required to compile and install gtest to a system location is outlined below:
+```
+$ wget "https://github.com/google/googletest/archive/release-1.8.0.zip"
+$ unzip release-1.8.0.zip
+$ cd googletest-release-1.8.0
+$ mkdir build
+$ cd build
+$ cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+$ make
+$ sudo make install
+```
+
+# Building OpenMAMA
+The OpenMAMA build system is currently based on 'scons' on both linux and windows. However, solution files are currently provided for users who want to use Visual Studio directly as well.
+
+These steps assume you have already gotten the source somewhere either with a git clone or a source download of the latest release.
+
+## Building on Windows (scons)
+To build on windows if all pre-requisites have been installed to system directories, it should be as simple as running this on the command line:
+
+```
+D:\deps\OpenMAMA> scons product=mamdaall with_unittest=y
+```
+
+Note this target compiles C, C# and Java implementations.
+
+If you hit issues, it's likely because one of the pre-requisites have either not been met, or else they're installed to non-system default locations. Please refer to scons -h for details on how to specify alternative locations for dependencies. If you think you have spotted an issue or an omission, please [raise a ticket](https://github.com/OpenMAMA/OpenMAMA/issues) for us to have a look.
+
+## Building on Windows (Visual Studio IDE)
+
+To build using Visual Studio an `OpenMama.sln` file is provided in the project's root directory. If you double-click on that, you should have a fully loaded Visual Studio solution. You can press Build Solution to compile. Note this target compiles C, C# and Java implementations. 
+
+If you hit issues, it's likely because one of the pre-requisites have either not been met, or else they're installed to non-system default locations. See the property sheets provided for each dependency / build configuration for details on where to specify alternative locations for dependencies. If you think you have spotted an issue or an omission, please [raise a ticket](https://github.com/OpenMAMA/OpenMAMA/issues) for us to have a look.
+
+## Building on Linux
+
+To build on Linux, run scons using the product name mamdajni to build C, C++ and Java implementations (C# builds not currently supported by OpenMAMA on Linux).
+
+```
+$ scons product=mamdajni with_unittest=y
+```
