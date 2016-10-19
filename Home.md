@@ -30,4 +30,3 @@ Our bridge development documentation is continuously evolving, and should be use
 * [[Release process]]
 * [[Bridge Incorporation Guidelines]]
 * [[Feature branch process]]
-* [[Continuous Integration]]
