@@ -46,9 +46,9 @@ Qpid proton doesn't come via standard package systems so it will need to be comp
 # Compiling dependencies from source (Windows)
 
 ## Compiling Libevent from source (works for both windows and linux)
-1. Download latest sources of libevent beta (2.1), googletest and qpid proton and extract to somewhere (D:\deps in this example).
-2. Open up an admin command prompt in preparation for the next steps
-3. To build gtest, step inside the googletest source tree and run to following to install to program files:
+* Download latest sources of libevent beta (2.1), googletest and qpid proton and extract to somewhere (D:\deps in this example).
+* Open up an admin command prompt in preparation for the next steps
+* To build gtest, step inside the googletest source tree and run to following to install to program files:
 ```
 D:\deps\googletest-release-1.8.0> mkdir build_32 build_64
 D:\deps\googletest-release-1.8.0> cd build_32
@@ -58,7 +58,7 @@ D:\deps\googletest-release-1.8.0\build_32> cd ..\build_64
 D:\deps\googletest-release-1.8.0\build_64> cmake -DBUILD_SHARED_LIBS:BOOL=ON -G "Visual Studio 14 2015 Win64" ..
 D:\deps\googletest-release-1.8.0\build_64> cmake --build . --config Release --target install
 ```
-4. To build libevent, step inside the libevent source tree and run to following to install to program files:
+* To build libevent, step inside the libevent source tree and run to following to install to program files:
 ```
 D:\deps\libevent-release-2.1.6-beta> mkdir build_32 build_64
 D:\deps\libevent-release-2.1.6-beta> cd build_32
@@ -68,7 +68,7 @@ D:\deps\libevent-release-2.1.6-beta\build_32> cd ..\build_64
 D:\deps\libevent-release-2.1.6-beta\build_64> cmake -DEVENT__DISABLE_OPENSSL:BOOL=ON -G "Visual Studio 14 2015 Win64" ..
 D:\deps\libevent-release-2.1.6-beta\build_64> cmake --build . --config Release --target install
 ```
-5. To build qpid proton, step inside the qpid proton source tree and run to following to install to program files:
+* To build qpid proton, step inside the qpid proton source tree and run to following to install to program files:
 ```
 D:\deps\qpid-proton-0.15.0> mkdir build_32 build_64
 D:\deps\qpid-proton-0.15.0> cd build_32
