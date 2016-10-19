@@ -1,4 +1,4 @@
-After the build is complete (built with the <code>with_unittests</code> flag set to true, and
+After the build is complete (built with the <code>with_unittest</code> flag set to true, and
 <code>gtest_home</code> directed to a local gtest installation), a series of extra binaries
 can be found in the bin folder of the install.
 
@@ -20,5 +20,5 @@ test options:
 Tests which interact with the underlying payload directly also accept the
 following:
 ```
- -p ${PAYLOAD}
+ -p ${PAYLOAD} -i ${PAYLOAD_CHARACTER_IDENTIFIER}
 ```
