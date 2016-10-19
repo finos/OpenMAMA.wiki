@@ -3,7 +3,7 @@
 * [[Supported Platforms|Platforms]]
 * [[Quick Start Guide]]
 * [[FAQ|Frequently Asked Questions]]
-* [[Testing OpenMAMA]]
+* [[Coding Standards]]
 * [Reference Material](https://github.com/OpenMAMA/OpenMAMA/wiki#reference-material)
 * [Development Process](https://github.com/OpenMAMA/OpenMAMA/wiki#openmama-development-process)
 * [[Submission Process]]
