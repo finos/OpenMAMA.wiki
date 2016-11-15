@@ -27,7 +27,7 @@ $ sudo yum install epel-release
 ```
 Now install the packages and libraries
 ```
-$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk
+$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk cmake
 ```
 
 ## Debian / Ubuntu based systems
