@@ -52,31 +52,31 @@ Qpid proton doesn't come via standard package systems so it will need to be comp
 ```
 D:\deps\googletest-release-1.8.0> mkdir build_32 build_64
 D:\deps\googletest-release-1.8.0> cd build_32
-D:\deps\googletest-release-1.8.0\build_32> cmake -DBUILD_SHARED_LIBS:BOOL=ON -G "Visual Studio 14 2015" ..
+D:\deps\googletest-release-1.8.0\build_32> cmake -DBUILD_SHARED_LIBS=ON -G "Visual Studio 14 2015" ..
 D:\deps\googletest-release-1.8.0\build_32> cmake --build . --config Release --target install
 D:\deps\googletest-release-1.8.0\build_32> cd ..\build_64
-D:\deps\googletest-release-1.8.0\build_64> cmake -DBUILD_SHARED_LIBS:BOOL=ON -G "Visual Studio 14 2015 Win64" ..
+D:\deps\googletest-release-1.8.0\build_64> cmake -DBUILD_SHARED_LIBS=ON -G "Visual Studio 14 2015 Win64" ..
 D:\deps\googletest-release-1.8.0\build_64> cmake --build . --config Release --target install
 ```
 * To build libevent, step inside the libevent source tree and run to following to install to program files:
 ```
 D:\deps\libevent-release-2.1.6-beta> mkdir build_32 build_64
 D:\deps\libevent-release-2.1.6-beta> cd build_32
-D:\deps\libevent-release-2.1.6-beta\build_32> cmake -DEVENT__DISABLE_OPENSSL:BOOL=ON -G "Visual Studio 14 2015" ..
+D:\deps\libevent-release-2.1.6-beta\build_32> cmake -DEVENT__DISABLE_OPENSSL=ON -G "Visual Studio 14 2015" ..
 D:\deps\libevent-release-2.1.6-beta\build_32> cmake --build . --config Release --target install
 D:\deps\libevent-release-2.1.6-beta\build_32> cd ..\build_64
-D:\deps\libevent-release-2.1.6-beta\build_64> cmake -DEVENT__DISABLE_OPENSSL:BOOL=ON -G "Visual Studio 14 2015 Win64" ..
+D:\deps\libevent-release-2.1.6-beta\build_64> cmake -DEVENT__DISABLE_OPENSSL=ON -G "Visual Studio 14 2015 Win64" ..
 D:\deps\libevent-release-2.1.6-beta\build_64> cmake --build . --config Release --target install
 ```
 * To build qpid proton, step inside the qpid proton source tree and run to following to install to program files:
 ```
 D:\deps\qpid-proton-0.15.0> mkdir build_32 build_64
 D:\deps\qpid-proton-0.15.0> cd build_32
-D:\deps\qpid-proton-0.15.0\build_32> cmake -DBUILD_TESTING:BOOL=OFF -DBUILD_JAVA:BOOL=OFF -G "Visual Studio 14 2015" ..
+D:\deps\qpid-proton-0.15.0\build_32> cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -G "Visual Studio 14 2015" ..
 D:\deps\qpid-proton-0.15.0\build_32> cmake --build . --config Debug --target install
 D:\deps\qpid-proton-0.15.0\build_32> cmake --build . --config Release --target install
 D:\deps\qpid-proton-0.15.0\build_32> cd ..\build_64
-D:\deps\qpid-proton-0.15.0\build_64> cmake -DBUILD_TESTING:BOOL=OFF -DBUILD_JAVA:BOOL=OFF -G "Visual Studio 14 2015 Win64" ..
+D:\deps\qpid-proton-0.15.0\build_64> cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -G "Visual Studio 14 2015 Win64" ..
 D:\deps\qpid-proton-0.15.0\build_64> cmake --build . --config Debug --target install
 D:\deps\qpid-proton-0.15.0\build_64> cmake --build . --config Release --target install
 ```
@@ -90,7 +90,7 @@ $ unzip 0.15.0.zip
 $ cd qpid-proton-0.15.0
 $ mkdir build
 $ cd build
-$ cmake -DBUILD_TESTING=OFF -DBUILD_JAVA=OFF -DSSL_IMPL=none -DSASL_IMPL=none -DCMAKE_INSTALL_PREFIX=/usr ..
+$ cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -DSSL_IMPL=none -DSASL_IMPL=none -DCMAKE_INSTALL_PREFIX=/usr ..
 $ make
 $ sudo make install
 ```
