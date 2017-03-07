@@ -90,7 +90,7 @@ $ unzip 0.15.0.zip
 $ cd qpid-proton-0.15.0
 $ mkdir build
 $ cd build
-$ cmake -DBUILD_TESTING:BOOL=OFF -DBUILD_JAVA:BOOL=OFF -DCMAKE_INSTALL_PREFIX=/usr ..
+$ cmake -DBUILD_TESTING=OFF -DBUILD_JAVA=OFF -DSSL_IMPL=none -DSASL_IMPL=none -DCMAKE_INSTALL_PREFIX=/usr ..
 $ make
 $ sudo make install
 ```
