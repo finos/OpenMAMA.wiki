@@ -21,11 +21,9 @@ git push -u origin OpenMAMA-<RELEASE-NUMBER>
 Once the release branch has been made, the following files should all be checked to indicate the new release version:
 
 * mama/VERSION.scons
-* mama/c_cpp/configure.ac
 * mama/c_cpp/src/c/generateMamaSourceFiles.bat
 * mama/jni/build.xml
 * mamda/VERSION.scons
-* mamda/c_cpp/configure.ac
 * mamda/c_cpp/src/cpp/generateMamdaVersion.bat
 * mamda/java/build.xml
 
