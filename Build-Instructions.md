@@ -45,7 +45,6 @@ Qpid proton doesn't come via standard package systems so it will need to be comp
 
 # Compiling dependencies from source (Windows)
 
-## Compiling Libevent from source (works for both windows and linux)
 * Download latest sources of libevent beta (2.1), googletest and qpid proton and extract to somewhere (D:\deps in this example).
 * Open up an admin command prompt in preparation for the next steps
 * To build gtest, step inside the googletest source tree and run to following to install to program files:
