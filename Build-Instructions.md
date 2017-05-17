@@ -1,1 +1,0 @@
-This page has been moved to [https://openmama.github.io/openmama_build_instructions.html](https://openmama.github.io/openmama_build_instructions.html)
