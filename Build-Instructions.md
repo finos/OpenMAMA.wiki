@@ -27,7 +27,7 @@ $ sudo yum install epel-release
 ```
 Now install the packages and libraries
 ```
-$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk cmake
+$ sudo yum install scons ant libuuid-devel libevent-devel ncurses-devel qpid-proton-c-devel git java-1.8.0-openjdk cmake apr-devel 
 ```
 
 ## Debian / Ubuntu based systems
@@ -38,14 +38,14 @@ $ sudo apt-get update
 
 Install the packages required including libraries and toolchains
 ```
-$ sudo apt-get install build-essential scons git flex uuid-dev libevent-dev cmake openjdk-7-jdk
+$ sudo apt-get install build-essential scons git flex uuid-dev libevent-dev cmake openjdk-7-jdk libapr1-dev
 ```
 
 Qpid proton doesn't come via standard package systems so it will need to be compiled (detailed in next section).
 
 # Compiling dependencies from source (Windows)
 
-* Download latest sources of libevent beta (2.1), googletest and qpid proton and extract to somewhere (D:\deps in this example).
+* Download latest sources of libevent, googletest and qpid proton and extract to somewhere (D:\deps in this example).
 * Open up an admin command prompt in preparation for the next steps
 * To build gtest, step inside the googletest source tree and run to following to install to program files:
 ```
@@ -59,34 +59,44 @@ D:\deps\googletest-release-1.8.0\build_64> cmake --build . --config Release --ta
 ```
 * To build libevent, step inside the libevent source tree and run to following to install to program files:
 ```
-D:\deps\libevent-release-2.1.6-beta> mkdir build_32 build_64
-D:\deps\libevent-release-2.1.6-beta> cd build_32
-D:\deps\libevent-release-2.1.6-beta\build_32> cmake -DEVENT__DISABLE_OPENSSL=ON -G "Visual Studio 14 2015" ..
-D:\deps\libevent-release-2.1.6-beta\build_32> cmake --build . --config Release --target install
-D:\deps\libevent-release-2.1.6-beta\build_32> cd ..\build_64
-D:\deps\libevent-release-2.1.6-beta\build_64> cmake -DEVENT__DISABLE_OPENSSL=ON -G "Visual Studio 14 2015 Win64" ..
-D:\deps\libevent-release-2.1.6-beta\build_64> cmake --build . --config Release --target install
+D:\deps\libevent-release-2.1.8-stable> mkdir build_32 build_64
+D:\deps\libevent-release-2.1.8-stable> cd build_32
+D:\deps\libevent-release-2.1.8-stable\build_32> cmake -DEVENT__DISABLE_OPENSSL=ON -G "Visual Studio 14 2015" ..
+D:\deps\libevent-release-2.1.8-stable\build_32> cmake --build . --config Release --target install
+D:\deps\libevent-release-2.1.8-stable\build_32> cd ..\build_64
+D:\deps\libevent-release-2.1.8-stable\build_64> cmake -DEVENT__DISABLE_OPENSSL=ON -G "Visual Studio 14 2015 Win64" ..
+D:\deps\libevent-release-2.1.8-stable\build_64> cmake --build . --config Release --target install
 ```
 * To build qpid proton, step inside the qpid proton source tree and run to following to install to program files:
 ```
-D:\deps\qpid-proton-0.15.0> mkdir build_32 build_64
-D:\deps\qpid-proton-0.15.0> cd build_32
-D:\deps\qpid-proton-0.15.0\build_32> cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -G "Visual Studio 14 2015" ..
-D:\deps\qpid-proton-0.15.0\build_32> cmake --build . --config Debug --target install
-D:\deps\qpid-proton-0.15.0\build_32> cmake --build . --config Release --target install
-D:\deps\qpid-proton-0.15.0\build_32> cd ..\build_64
-D:\deps\qpid-proton-0.15.0\build_64> cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -G "Visual Studio 14 2015 Win64" ..
-D:\deps\qpid-proton-0.15.0\build_64> cmake --build . --config Debug --target install
-D:\deps\qpid-proton-0.15.0\build_64> cmake --build . --config Release --target install
+D:\deps\qpid-proton-0.17.0> mkdir build_32 build_64
+D:\deps\qpid-proton-0.17.0> cd build_32
+D:\deps\qpid-proton-0.17.0\build_32> cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -G "Visual Studio 14 2015" ..
+D:\deps\qpid-proton-0.17.0\build_32> cmake --build . --config Debug --target install
+D:\deps\qpid-proton-0.17.0\build_32> cmake --build . --config Release --target install
+D:\deps\qpid-proton-0.17.0\build_32> cd ..\build_64
+D:\deps\qpid-proton-0.17.0\build_64> cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -G "Visual Studio 14 2015 Win64" ..
+D:\deps\qpid-proton-0.17.0\build_64> cmake --build . --config Debug --target install
+D:\deps\qpid-proton-0.17.0\build_64> cmake --build . --config Release --target install
+```
+* To build apache apr, step inside the source tree and run to following to install to program files:
+```
+D:\deps\apr-1.5.2> mkdir build_32 build_64
+D:\deps\apr-1.5.2> cd build_32
+D:\deps\apr-1.5.2\build_32> cmake -G "Visual Studio 14 2015" ..
+D:\deps\apr-1.5.2\build_32> cmake --build . --config Release --target install
+D:\deps\apr-1.5.2\build_32> cd ..\build_64
+D:\deps\apr-1.5.2\build_64> cmake -G "Visual Studio 14 2015 Win64" ..
+D:\deps\apr-1.5.2\build_64> cmake --build . --config Release --target install
 ```
 
 # Compiling dependencies from source (Linux)
 
-Libevent is already handled by package managers so the only component you may need to recompile on Linux is Gtest and Qpid Proton (e.g. it's not in default package repositories on Ubuntu). Steps required to compile and install to system location is outlined below:
+Several dependencies are already handled by package managers so the only component you may need to recompile on Linux is Gtest and possibly the latest versions of Qpid Proton (it's not in default package repositories on Ubuntu). Steps required to compile and install to system location is outlined below:
 ```
-$ wget "https://github.com/apache/qpid-proton/archive/0.15.0.zip"
-$ unzip 0.15.0.zip
-$ cd qpid-proton-0.15.0
+$ wget "https://github.com/apache/qpid-proton/archive/0.17.0.zip"
+$ unzip 0.17.0.zip
+$ cd qpid-proton-0.17.0
 $ mkdir build
 $ cd build
 $ cmake -DBUILD_TESTING=OFF -DBUILD_CPP=OFF -DBUILD_JAVA=OFF -DSSL_IMPL=none -DSASL_IMPL=none -DCMAKE_INSTALL_PREFIX=/usr ..
