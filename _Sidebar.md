@@ -1,12 +1,5 @@
 # [[Home]]
-* [[Build Instructions]]
-* [[Supported Platforms|Platforms]]
-* [[Quick Start Guide]]
-* [[FAQ|Frequently Asked Questions]]
-* [[Coding Standards]]
-* [Reference Material](https://github.com/OpenMAMA/OpenMAMA/wiki#reference-material)
-* [Development Process](https://github.com/OpenMAMA/OpenMAMA/wiki#openmama-development-process)
-* [[Submission Process]]
+* [Technical Documentation](https://openmama.github.io)
 
 # [openmama.org](http://www.openmama.org)
 * [What is OpenMAMA?](http://www.openmama.org/what-is-openmama/introduction-to-openmama)
