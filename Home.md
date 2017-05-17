@@ -1,3 +1,3 @@
 ### We Have Moved!
 
-All technical documentation is now converging to [openmama.github.io](https://openmama.github.io). All the existing wiki documentation has been moved.
+You can find the latest technical documentation here: [openmama.github.io](https://openmama.github.io).
